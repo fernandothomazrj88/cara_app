@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v133-pregacao-jejum-proposito';
+const CACHE_VERSION = 'cara-app-v134-pregacao-tres-coisas';
 
 const APP_SHELL = [
   './',
@@ -34,6 +34,7 @@ const APP_SHELL = [
   './banner-pregacoes.png',
   './pregacao-biblia.jpg',
   './banner-jejum-proposito.png',
+  './banner-tres-coisas-trabalho-de-deus.png',
   './galeria.html',
   './banner-galeria.png',
   './tesouraria.html',
