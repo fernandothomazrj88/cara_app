@@ -1,0 +1,22 @@
+C.A.R.A. — GALERIA DE QUADROS v135
+
+O QUE MUDA
+- Mídia (membros): a opção pública “Artes dos Quadros” passa a mostrar os dez quadros em grade de duas colunas no celular.
+- Toque em qualquer arte para ampliar; código, referência bíblica e descrição aparecem abaixo da imagem e no modal.
+- Catálogo do visitante: remove as categorias e os antigos três destaques; exibe os dez quadros em galeria, sem preços.
+- Mantém o botão de consulta pelo Instagram na janela ampliada e no rodapé do catálogo público.
+- Mantém a Central de Artes administrativa da equipe ligada à Base Central, sem alteração.
+- As dez imagens fornecidas foram otimizadas para WebP em alta qualidade, mantendo proporção e conteúdo. Os arquivos originais enviados não foram modificados.
+- Service worker atualizado para cara-app-v135-galeria-quadros-q001-q010.
+
+ARQUIVOS PARA SUBSTITUIR
+- midia.html
+- catalogo-visitante.html
+- sw.js
+- Adicionar os dez arquivos quadro-q001...webp até quadro-q010...webp à raiz do repositório.
+
+IMPORTANTE
+- Não é necessário alterar o Apps Script nem a planilha para esta galeria: a lista dos dez quadros e as imagens passam a ser fornecidas pelos arquivos do app.
+- A “Central de Artes” restrita à equipe continua consultando a Base Central como antes.
+- Faça backup dos três arquivos HTML/JS antes de substituir. Depois publique no GitHub Pages e reabra o PWA/pressione Ctrl+F5.
+- Verifique no app: Mídia > Artes dos Quadros; área Visitante > Catálogo.

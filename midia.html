@@ -26,6 +26,30 @@
 .proposito{width:min(760px,calc(100% - 28px));margin:24px auto} .purposeHero{padding:28px;border-radius:22px;background:linear-gradient(145deg,#102d50,#081a30);border:1px solid #ffff0030;margin-bottom:16px} .purposeHero .heart{font-size:38px} .purposeHero h3{font-size:27px;margin:10px 0 7px;color:var(--y)} .purposeHero p{margin:0;color:#d6e1ec;line-height:1.6} .purposeText{padding:24px;border-radius:20px;background:#0b2039;border:1px solid #ffffff15} .purposeText p{margin:0 0 18px;color:#d7e1ec;line-height:1.75;font-size:16px} .purposeText p:last-child{margin-bottom:0} .purposeText strong,.purposeText .hi{color:var(--y)} .purposeCta{display:block;text-align:center;text-decoration:none;margin-top:16px;padding:15px;border-radius:14px;background:var(--y);color:#071321;font-weight:900}
 .overlay{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:18px;z-index:80} .overlay.open{display:flex} .sheet{width:min(620px,100%);background:#081a30;border:1px solid #ffffff1a;border-radius:24px;padding:22px} .sheettop{display:flex;justify-content:space-between;align-items:center} .sheet h3{margin:0} .sheet p{color:#c7d4e2;line-height:1.55} .close{width:40px;height:40px;border:0;border-radius:12px;background:#122b48;color:#fff;font-size:20px} .status{padding:13px;border-radius:13px;background:#0d2747;color:var(--m);font-size:13px}
 .divulgacoes{width:min(920px,calc(100% - 28px));margin:20px auto;display:grid;gap:16px}.div-card{background:linear-gradient(145deg,#0e2948,#0b2039);border:1px solid #ffffff15;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px #0004}.div-card.destaque{border-color:#ffff0055}.div-img{display:block;width:100%;max-height:540px;object-fit:contain;background:#071526}.div-body{padding:20px}.div-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.div-tipo,.div-destaque{display:inline-block;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:900}.div-tipo{background:#ffffff12;color:#dce7f2}.div-destaque{background:#ffff00;color:#071321}.div-title{margin:0;font-size:22px}.div-date{margin-top:8px;color:#ffff00;font-size:13px;font-weight:800}.div-desc{margin-top:13px;color:#cbd8e5;line-height:1.6;font-size:14px}.div-link{display:inline-block;margin-top:15px;padding:12px 15px;border-radius:12px;background:#ffff00;color:#071321;text-decoration:none;font-weight:900}
+
+/* Galeria de quadros decorativos — vitrine pública do Ministério de Mídia */
+#catalogo.catalog{width:min(1120px,calc(100% - 24px));margin:14px auto 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:start}
+#catalogo .msg{grid-column:1/-1}
+.quadro-membro{min-width:0;overflow:hidden;border-radius:15px;background:#0b2039;border:1px solid #24415e;box-shadow:0 8px 20px #0004}
+.quadro-membro-abrir{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;aspect-ratio:3/4;overflow:hidden}
+.quadro-membro-abrir img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .2s ease}
+.quadro-membro-abrir:active img{transform:scale(.985)}
+.quadro-membro-abrir:focus-visible{outline:3px solid #CCFF00;outline-offset:-4px}
+.quadro-membro-info{padding:10px 11px 12px;display:grid;gap:5px}
+.quadro-membro-codigo{color:#CCFF00;font-size:11px;font-weight:950;letter-spacing:.7px}
+.quadro-membro-ref{color:#fff;font-size:12px;font-weight:850;line-height:1.25}
+.quadro-membro-desc{color:#c5d4e3;font-size:11px;line-height:1.4}
+.quadro-membro-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.82)}
+.quadro-membro-modal.aberto{display:flex}
+.quadro-membro-modal-painel{position:relative;width:min(640px,100%);max-height:94vh;overflow:auto;border:1px solid #CCFF00;border-radius:18px;background:#081a30;box-shadow:0 22px 70px #000b;padding:12px}
+.quadro-membro-modal-fechar{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;margin:0 0 -40px 0;border:1px solid #CCFF00;border-radius:12px;background:#102b4c;color:#fff;font-size:25px;cursor:pointer}
+.quadro-membro-modal-img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#fff;border-radius:12px}
+.quadro-membro-modal-info{padding:12px 4px 5px;display:grid;gap:5px}
+.quadro-membro-modal-info strong{color:#CCFF00;font-size:12px;letter-spacing:.8px}
+.quadro-membro-modal-info h3{margin:0;color:#fff;font-size:20px;line-height:1.2}
+.quadro-membro-modal-info p{margin:0;color:#cbd8e5;font-size:14px;line-height:1.5}
+@media(max-width:720px){#catalogo.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.quadro-membro{border-radius:13px}.quadro-membro-info{padding:9px 9px 10px;gap:4px}.quadro-membro-codigo{font-size:10px}.quadro-membro-ref{font-size:11px}.quadro-membro-desc{font-size:10px}.quadro-membro-modal{padding:8px}.quadro-membro-modal-painel{max-height:96vh;padding:9px}.quadro-membro-modal-img{max-height:68vh}}
+
 .artes-filtros{width:min(1120px,calc(100% - 28px));margin:18px auto 0;display:grid;gap:10px}.artes-filtros input{width:100%;padding:13px 15px;border-radius:14px;border:1px solid #ffffff18;background:#0b2039;color:#fff;outline:none}.filtro-botoes{display:flex;gap:8px;overflow:auto}.filtro-botoes button{border:1px solid #ffffff18;background:#102b4c;color:#dce7f2;border-radius:999px;padding:9px 13px;font-weight:800;white-space:nowrap;cursor:pointer}.filtro-botoes button.filtro-ativo{background:#ffff00;color:#061326}.ideias-topbar{width:min(920px,calc(100% - 28px));margin:20px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.ideias-topbar strong{display:block;font-size:17px}.ideias-topbar span{display:block;color:#9fb0c2;font-size:12px;margin-top:3px}.btn-nova-ideia,.btn-salvar-ideia{border:0;border-radius:13px;padding:12px 15px;background:#ffff00;color:#061326;font-weight:950;cursor:pointer}.nova-ideia-box{width:min(920px,calc(100% - 28px));margin:14px auto 0;background:#081a30;border:1px solid #ffff0030;border-radius:20px;padding:18px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nova-ideia-box label{display:block;color:#cbd8e5;font-size:12px;font-weight:800;margin-bottom:12px}.nova-ideia-box input,.nova-ideia-box select,.nova-ideia-box textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #ffffff18;background:#071a30;color:#fff;font:inherit;outline:none}.nova-ideia-box textarea{resize:vertical}.form-acoes{display:flex;justify-content:flex-end;gap:8px}.btn-cancelar{border:1px solid #ffffff18;border-radius:13px;padding:12px 15px;background:#102b4c;color:#fff;font-weight:850;cursor:pointer}.form-status{margin-top:10px;color:#cbd8e5;font-size:12px;min-height:18px}@media(max-width:720px){.form-grid{grid-template-columns:1fr}.ideias-topbar{align-items:stretch;flex-direction:column}.btn-nova-ideia{width:100%}}
 .ideias,.pautas{width:min(920px,calc(100% - 28px));margin:20px auto;display:grid;gap:14px}.ideia-acoes{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff12}.btn-enviar-pauta{border:0;border-radius:12px;padding:11px 14px;background:#ffff00;color:#061326;font-weight:950;cursor:pointer}.btn-enviar-pauta:disabled{opacity:.55;cursor:wait}.retorno-ideia{font-size:12px;color:#b9c8d7}
 .ideia-card,.pauta-card{background:linear-gradient(145deg,#0e2948,#0b2039);border:1px solid #ffffff15;border-radius:20px;padding:20px;box-shadow:0 10px 26px #0004}
@@ -275,6 +299,19 @@ header + .filete-banner {
 
 <div class="fullview" id="catalogView"><div class="viewhead"><div class="viewheadin"><button class="back" data-close="catalogView">‹</button><div class="vtitle"><h2>Artes dos Quadros</h2><p>Escolha uma arte que fale ao seu coração.</p></div></div></div><div class="catalog" id="catalogo"><div class="msg">Carregando artes...</div></div></div>
 
+
+<div class="quadro-membro-modal" id="modalQuadroMembro" role="dialog" aria-modal="true" aria-labelledby="modalQuadroMembroTitulo">
+  <div class="quadro-membro-modal-painel">
+    <button class="quadro-membro-modal-fechar" id="fecharModalQuadroMembro" type="button" aria-label="Fechar imagem ampliada">×</button>
+    <img class="quadro-membro-modal-img" id="modalQuadroMembroImagem" src="" alt="">
+    <div class="quadro-membro-modal-info">
+      <strong id="modalQuadroMembroCodigo"></strong>
+      <h3 id="modalQuadroMembroTitulo"></h3>
+      <p id="modalQuadroMembroReferencia"></p>
+      <p id="modalQuadroMembroDescricao"></p>
+    </div>
+  </div>
+</div>
 <div class="fullview" id="propositoView"><div class="viewhead"><div class="viewheadin"><button class="back" data-close="propositoView">‹</button><div class="vtitle"><h2>Quadros com Propósito</h2><p>Mais do que decoração: uma mensagem e um propósito.</p></div></div></div>
 <div class="proposito"><div class="purposeHero"><div class="heart">🤍</div><h3>Mais do que uma arte.</h3><p>Uma forma de levar uma mensagem e contribuir com a obra.</p></div>
 <div class="purposeText">
@@ -400,8 +437,38 @@ document.getElementById('abrirCalendario').onclick=e=>{e.preventDefault();exigir
 document.getElementById('verArtesProposito').onclick=e=>{e.preventDefault();fecharView(propositoView);abrirView(catalogView);carregarArtes()};
 function converterLinkImagem(url){if(!url)return'';url=String(url).trim();const m1=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);if(m1&&m1[1])return'https://drive.google.com/thumbnail?id='+m1[1]+'&sz=w1200';const m2=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);if(m2&&m2[1])return'https://drive.google.com/thumbnail?id='+m2[1]+'&sz=w1200';return url}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function carregarArtes(){catalogo.innerHTML='<div class="msg">Carregando artes...</div>';try{const r=await fetch(API_CENTRAL+'?rota=artes',{credentials:'omit',redirect:'follow',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.sucesso)throw new Error(j.erro||'Falha');montarCatalogo(j.artes||[])}catch(e){console.error(e);catalogo.innerHTML='<div class="msg">Não foi possível carregar as artes agora. Tente novamente em instantes.</div>'}}
-function montarCatalogo(artes){if(!artes.length){catalogo.innerHTML='<div class="msg">Nenhuma arte cadastrada ainda.</div>';return}catalogo.innerHTML='';artes.forEach(a=>{const el=document.createElement('article');el.className='arte';const img=converterLinkImagem(a.imagem);el.innerHTML=`${img?`<img src="${esc(img)}" alt="${esc(a.nome||'Arte C.A.R.A.')}" loading="lazy">`:''}<div class="arte-body"><div class="codigo">${esc(a.codigo||'')}</div><div class="nome">${esc(a.nome||'')}</div>${a.tamanho?`<div class="tamanho">${esc(a.tamanho)}</div>`:''}${a.valor?`<div class="valor">${esc(a.valor)}</div>`:''}${a.disponivel?`<div class="disp">${esc(a.disponivel)}</div>`:''}${a.descricao?`<div class="desc">${esc(a.descricao)}</div>`:''}<a class="insta" href="${INSTAGRAM}" target="_blank" rel="noopener">Tenho interesse nesta arte</a></div>`;catalogo.appendChild(el)})}
+const QUADROS_DECORATIVOS_CARA=[{"code":"Q001","ref":"Mateus 7:7–12","title":"Batei e a Porta","desc":"Batei, e a porta vos será aberta.","file":"quadro-q001-mateus-7-7-12.webp"},{"code":"Q002","ref":"João 12:12–19","title":"Hosana","desc":"Bendito o que vem em nome do Senhor!","file":"quadro-q002-joao-12-12-19.webp"},{"code":"Q003","ref":"Salmos 119:105","title":"Lâmpada para os meus pés","desc":"Lâmpada para os meus pés é a tua Palavra.","file":"quadro-q003-salmos-119-105.webp"},{"code":"Q004","ref":"Mateus 28:19–20","title":"Ide e Pregai","desc":"Ide e pregai.","file":"quadro-q004-mateus-28-19-20.webp"},{"code":"Q005","ref":"Mateus 6:33","title":"Buscai primeiro o Reino de Deus","desc":"Buscai primeiro o Reino de Deus.","file":"quadro-q005-mateus-6-33.webp"},{"code":"Q006","ref":"Lucas 10:41–42","title":"Eu escolho a boa parte","desc":"Eu escolho a boa parte.","file":"quadro-q006-lucas-10-41-42.webp"},{"code":"Q007","ref":"Mateus 3:17","title":"Este é o meu Filho amado","desc":"Este é o meu Filho amado, em quem me agrado.","file":"quadro-q007-mateus-3-17.webp"},{"code":"Q008","ref":"Marcos 7:34–35","title":"Efatá, abra-se!","desc":"Efatá, abra-se!","file":"quadro-q008-marcos-7-34-35.webp"},{"code":"Q009","ref":"João 1:48","title":"Eu vi você debaixo da figueira","desc":"Eu vi você, debaixo da figueira.","file":"quadro-q009-joao-1-48.webp"},{"code":"Q010","ref":"Marcos 5:34","title":"Filha, sua fé te curou","desc":"Filha, sua fé te curou. Vá em paz. Seu sofrimento acabou.","file":"quadro-q010-marcos-5-34.webp"}];
+const modalQuadroMembro=document.getElementById('modalQuadroMembro');
+function abrirModalQuadroMembro(item){
+ const imagem=document.getElementById('modalQuadroMembroImagem');
+ imagem.src='./'+item.file; imagem.alt=item.title+' — '+item.code;
+ document.getElementById('modalQuadroMembroCodigo').textContent=item.code;
+ document.getElementById('modalQuadroMembroTitulo').textContent=item.title;
+ document.getElementById('modalQuadroMembroReferencia').textContent=item.ref;
+ document.getElementById('modalQuadroMembroDescricao').textContent=item.desc;
+ modalQuadroMembro.classList.add('aberto'); document.body.style.overflow='hidden';
+ document.getElementById('fecharModalQuadroMembro').focus();
+}
+function fecharModalQuadroMembro(){
+ modalQuadroMembro.classList.remove('aberto');
+ document.getElementById('modalQuadroMembroImagem').src='';
+ if(!document.querySelector('.fullview.open'))document.body.style.overflow='';
+}
+document.getElementById('fecharModalQuadroMembro').addEventListener('click',fecharModalQuadroMembro);
+modalQuadroMembro.addEventListener('click',e=>{if(e.target===modalQuadroMembro)fecharModalQuadroMembro()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalQuadroMembro.classList.contains('aberto'))fecharModalQuadroMembro()});
+async function carregarArtes(){
+ catalogo.innerHTML='';
+ QUADROS_DECORATIVOS_CARA.forEach(item=>{
+  const card=document.createElement('article'); card.className='quadro-membro';
+  card.innerHTML=`<button class="quadro-membro-abrir" type="button" data-quadro-codigo="${esc(item.code)}" aria-label="Ampliar arte ${esc(item.code)} — ${esc(item.ref)}"><img src="./${esc(item.file)}" alt="${esc(item.title)}" loading="lazy"></button><div class="quadro-membro-info"><span class="quadro-membro-codigo">${esc(item.code)}</span><span class="quadro-membro-ref">${esc(item.ref)}</span><span class="quadro-membro-desc">${esc(item.desc)}</span></div>`;
+  catalogo.appendChild(card);
+ });
+}
+catalogo.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-quadro-codigo]'); if(!btn)return;
+ const item=QUADROS_DECORATIVOS_CARA.find(q=>q.code===btn.dataset.quadroCodigo); if(item)abrirModalQuadroMembro(item);
+});
 let artesCentral=[];let filtroArtes='TODAS';
 async function carregarCentralArtes(){centralArtesLista.innerHTML='<div class="msg">Carregando artes...</div>';try{const r=await fetch(API_CENTRAL+'?rota=artes',{credentials:'omit',redirect:'follow',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.sucesso)throw new Error(j.erro||'Falha');artesCentral=Array.isArray(j.artes)?j.artes:[];renderizarCentralArtes()}catch(e){console.error(e);centralArtesLista.innerHTML='<div class="msg">Não foi possível carregar a Central de Artes agora.</div>'}}
 function renderizarCentralArtes(){const busca=String(document.getElementById('buscaCentralArtes').value||'').trim().toLowerCase();let itens=artesCentral.filter(a=>{const disp=String(a.disponivel||'').trim().toUpperCase();const okFiltro=filtroArtes==='TODAS'||(filtroArtes==='DISPONIVEIS'&&['SIM','DISPONIVEL','DISPONÍVEL'].includes(disp))||(filtroArtes==='INDISPONIVEIS'&&!['SIM','DISPONIVEL','DISPONÍVEL'].includes(disp));const texto=(String(a.codigo||'')+' '+String(a.nome||'')).toLowerCase();return okFiltro&&(!busca||texto.includes(busca))});montarCatalogoCentral(itens)}

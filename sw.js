@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v134-pregacao-tres-coisas';
+const CACHE_VERSION = 'cara-app-v135-galeria-quadros-q001-q010';
 
 const APP_SHELL = [
   './',
@@ -14,6 +14,16 @@ const APP_SHELL = [
   './quadro-batei-e-a-porta.png',
   './quadro-orai-sem-cessar.png',
   './quadro-lampada-palavra.png',
+  './quadro-q001-mateus-7-7-12.webp',
+  './quadro-q002-joao-12-12-19.webp',
+  './quadro-q003-salmos-119-105.webp',
+  './quadro-q004-mateus-28-19-20.webp',
+  './quadro-q005-mateus-6-33.webp',
+  './quadro-q006-lucas-10-41-42.webp',
+  './quadro-q007-mateus-3-17.webp',
+  './quadro-q008-marcos-7-34-35.webp',
+  './quadro-q009-joao-1-48.webp',
+  './quadro-q010-marcos-5-34.webp',
   './proposito-espiritual.html',
   './dica-semana.html',
   './palavra.html',

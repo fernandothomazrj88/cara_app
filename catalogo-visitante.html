@@ -16,6 +16,25 @@
     .secao-titulo{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 16px;font-size:clamp(20px,3vw,30px);font-weight:900;font-style:italic;text-align:center}.secao-titulo:before,.secao-titulo:after{content:"";height:4px;width:clamp(24px,10vw,110px);border-radius:10px;background:var(--lime)}
     .sem-resultados{margin:8px auto 18px;padding:18px;border:1px dashed var(--line);border-radius:18px;background:#f7f8fa;color:var(--navy);text-align:center;font-weight:700}.sem-resultados[hidden]{display:none}
     .destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 auto 18px;max-width:1040px}.quadro{display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#e9e4dc;cursor:pointer;box-shadow:0 4px 12px rgba(8,13,24,.12);aspect-ratio:1/1}.quadro[hidden]{display:none}.quadro img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}.quadro:focus-visible{outline:4px solid var(--lime);outline-offset:3px}.quadro:active img{transform:scale(.98)}.paginacao{display:flex;justify-content:center;gap:10px;margin:0 auto 18px}.ponto{width:12px;height:12px;border:0;border-radius:50%;background:#9ca3af;padding:0}.ponto:first-child{background:var(--lime)}.orientacao{display:flex;align-items:center;gap:14px;max-width:960px;margin:0 auto 18px;padding:15px 18px;border-radius:20px;background:#eef0f3;color:var(--ink);font-size:15px;font-weight:700;line-height:1.4}.orientacao svg{width:42px;height:42px;flex:0 0 42px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.instagram-box{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1040px;margin:0 auto;padding:16px 18px;border:3px solid var(--lime);border-radius:22px;background:var(--navy);color:var(--white)}.instagram-texto{display:flex;align-items:center;gap:13px;font-size:clamp(14px,2.2vw,18px);font-weight:750;line-height:1.35}.instagram-texto svg{width:42px;height:42px;flex:0 0 42px;stroke:var(--white);fill:none;stroke-width:2}.instagram-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:900;text-decoration:none;text-align:center;white-space:nowrap}.instagram-link svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.5}.modal-quadro{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,13,24,.82)}.modal-quadro.aberto{display:flex}.modal-conteudo{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:22px;background:var(--white);padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.modal-fechar{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--navy);color:var(--white);font-size:25px;cursor:pointer}.modal-imagem{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:14px;background:#eee}.modal-conteudo h3{margin:14px 48px 6px 0;font-size:22px;color:var(--ink)}.modal-conteudo p{margin:0 0 14px;line-height:1.5;color:#273244}.modal-instagram{display:block;padding:13px 16px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:900;text-align:center;text-decoration:none}
+
+/* Galeria pública: dez placas em grade, sem filtros nem categorias */
+.galeria-quadros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px auto 22px;max-width:1060px;align-items:start}
+.quadro-visitante{min-width:0;overflow:hidden;border:2px solid #dce2ea;border-radius:16px;background:#fff;box-shadow:0 5px 15px rgba(8,13,24,.10)}
+.quadro-visitante-imagem{display:block;width:100%;padding:0;border:0;background:#fff;aspect-ratio:3/4;overflow:hidden;cursor:zoom-in}
+.quadro-visitante-imagem img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .2s ease}
+.quadro-visitante-imagem:active img{transform:scale(.985)}
+.quadro-visitante-imagem:focus-visible{outline:4px solid var(--lime);outline-offset:-4px}
+.quadro-visitante-info{display:grid;gap:5px;padding:10px 11px 12px;background:#fff}
+.quadro-visitante-codigo{color:#172235;font-size:11px;font-weight:950;letter-spacing:.7px}
+.quadro-visitante-ref{color:#080D18;font-size:12px;font-weight:850;line-height:1.25}
+.quadro-visitante-desc{color:#4b5563;font-size:11px;line-height:1.4}
+.modal-meta{margin:0 48px 6px 0;color:#172235;font-size:12px;font-weight:900;letter-spacing:.4px}
+.modal-conteudo{width:min(560px,100%);max-height:94vh;padding:14px}
+.modal-imagem{max-height:66vh;object-fit:contain;background:#fff}
+.modal-conteudo h3{margin-top:10px}
+@media(max-width:850px){.galeria-quadros{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
+@media(max-width:650px){.galeria-quadros{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.quadro-visitante{border-radius:13px}.quadro-visitante-info{padding:9px 9px 10px;gap:4px}.quadro-visitante-codigo{font-size:10px}.quadro-visitante-ref{font-size:11px}.quadro-visitante-desc{font-size:10px}.orientacao{display:none}.modal-quadro{padding:8px}.modal-conteudo{max-height:96vh;padding:9px}.modal-imagem{max-height:65vh}}
+
     .nav{position:fixed;z-index:10;left:0;right:0;bottom:0;min-height:68px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:var(--navy);border-top:4px solid var(--lime);display:flex;justify-content:center;box-shadow:0 -5px 18px rgba(8,13,24,.12)}.nav-inner{width:min(720px,100%);display:grid;grid-template-columns:repeat(3,1fr);align-items:center}.nav a{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--white);font-size:12px;font-weight:750;text-decoration:none}.nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.nav a:first-child{color:var(--lime)}.nav a+a{border-left:1px solid rgba(204,255,0,.55)}
     @media(max-width:650px){.topo{padding:5px 10px}.topo-inner{min-height:100px;gap:7px}.marca{height:92px}.marca img{max-height:92px;width:min(100%,320px)}.voltar{padding:8px 10px;font-size:12px}.titulo{margin:15px 0 10px;gap:10px}.titulo-icone{width:58px;height:58px;border-right-width:4px}.titulo-icone svg{width:44px;height:44px}.titulo h1{font-size:clamp(23px,6vw,32px)}.intro{padding:16px 12px 8px}.categorias{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 4px 17px}.categoria{min-height:105px;border-radius:17px;font-size:15px}.categoria svg{width:40px;height:40px}.secao-titulo{font-size:20px;gap:8px;margin:10px 0 13px}.secao-titulo:before,.secao-titulo:after{width:22px}.destaques{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.quadro{border-radius:12px}.orientacao{padding:13px 14px;font-size:14px}.instagram-box{align-items:stretch;flex-direction:column;padding:15px}.instagram-link{width:100%}.nav{min-height:65px}.nav a{font-size:11px;min-height:44px}}
     @media(max-width:360px){.topo-inner{grid-template-columns:minmax(0,1fr) auto}.voltar{font-size:11px;padding:7px 8px}.titulo h1{font-size:23px}.categoria{font-size:14px}}
@@ -34,27 +53,7 @@
     </section>
     <div class="titulo-linha"></div>
     <section class="intro"><p>Conheça nossa coleção de quadros decorativos com mensagens de fé, inspiração e beleza para o seu lar.</p></section>
-    <section class="categorias" aria-label="Categorias do catálogo">
-      <button class="categoria" type="button" data-categoria="biblicos" aria-pressed="true"><svg viewBox="0 0 48 48"><path d="M5 11c7-4 13-3 19 2 6-5 12-6 19-2v28c-7-4-13-3-19 2-6-5-12-6-19-2Z"/><path d="M24 13v25M24 18v12m-6-6h12"/></svg><span>Temas<br>Bíblicos</span></button>
-      <button class="categoria" type="button" data-categoria="lar" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="m4 22 20-17 20 17M10 18v24h28V18M20 42V28h9v14"/></svg><span>Para o Lar</span></button>
-      <button class="categoria" type="button" data-categoria="motivacionais" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M24 42V20M24 25C8 25 7 12 7 7c11 0 17 5 17 18ZM24 30c16 0 17-13 17-18-11 0-17 5-17 18Z"/></svg><span>Motivacionais<br>e Reflexivos</span></button>
-      <button class="categoria" type="button" data-categoria="todos" aria-pressed="false"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="15" height="15" rx="2"/><rect x="28" y="5" width="15" height="15" rx="2"/><rect x="5" y="28" width="15" height="15" rx="2"/><rect x="28" y="28" width="15" height="15" rx="2"/></svg><span>Ver Todos<br>os Quadros</span></button>
-    </section>
-    <h2 class="secao-titulo">Destaques do Catálogo</h2>
-    <p id="semResultados" class="sem-resultados" hidden>Não há quadros cadastrados nesta categoria no momento.</p>
-    <section class="destaques" aria-label="Quadros decorativos disponíveis">
-      <button class="quadro" type="button" data-quadro="batei" aria-label="Ver quadro Batei e a Porta">
-        <img src="./quadro-batei-e-a-porta.png" alt="Arte original Batei e a Porta, com ilustração de uma porta entre tijolos">
-      </button>
-      <button class="quadro" type="button" data-quadro="orai" aria-label="Ver quadro Orai sem Cessar">
-        <img src="./quadro-orai-sem-cessar.png" alt="Arte original Orai sem Cessar, com lettering preto e pincelada laranja">
-      </button>
-      <button class="quadro" type="button" data-quadro="lampada" aria-label="Ver quadro Lâmpada para os meus pés">
-        <img src="./quadro-lampada-palavra.png" alt="Arte original Lâmpada para os meus pés é a tua Palavra, com lâmpada amarela">
-      </button>
-    </section>
-    <div class="paginacao" aria-hidden="true"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span></div>
-    <div class="orientacao"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 22V9a3 3 0 0 1 6 0v11-14a3 3 0 0 1 6 0v14-11a3 3 0 0 1 6 0v13-7a3 3 0 0 1 6 0v14c0 8-5 13-13 13h-3c-5 0-8-2-11-6l-7-9a3 3 0 0 1 5-4l5 5"/></svg><span>Toque em um quadro para ver a imagem ampliada, a descrição e mais detalhes.</span></div>
+    <section class="galeria-quadros" id="galeriaQuadros" aria-label="Coleção de quadros decorativos"></section>
     <section class="instagram-box">
       <div class="instagram-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>As consultas e os pedidos são realizados exclusivamente pelo Instagram.</span></div>
       <a class="instagram-link" href="https://www.instagram.com/comunidadecara/" target="_blank" rel="noopener noreferrer">Consultar pelo Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
@@ -64,7 +63,7 @@
     <div class="modal-conteudo">
       <button class="modal-fechar" type="button" id="fecharModal" aria-label="Fechar">×</button>
       <img class="modal-imagem" id="modalImagem" src="" alt="">
-      <h3 id="modalTitulo">Quadro decorativo</h3>
+      <div class="modal-meta" id="modalCodigo"></div><h3 id="modalTitulo">Quadro decorativo</h3>
       <p id="modalDescricao">Consulte detalhes e disponibilidade pelo Instagram da comunidade.</p>
       <a class="modal-instagram" id="modalInstagram" href="https://www.instagram.com/comunidadecara/" target="_blank" rel="noopener noreferrer">Consultar pelo Instagram</a>
     </div>
@@ -78,64 +77,52 @@
 <script>
 (() => {
   const instagram = 'https://www.instagram.com/comunidadecara/';
-  const catalogo = {
-    batei: {
-      titulo: 'Batei e a Porta',
-      imagem: './quadro-batei-e-a-porta.png',
-      referencia: 'Mateus 7:7–12',
-      categorias: ['biblicos', 'lar'],
-      descricao: 'Arte decorativa com a mensagem “Batei e a Porta; vos será aberta”, acompanhada de uma ilustração original de uma porta. Consulte detalhes e disponibilidade exclusivamente pelo Instagram.'
-    },
-    orai: {
-      titulo: 'Orai sem Cessar',
-      imagem: './quadro-orai-sem-cessar.png',
-      referencia: '1 Tessalonicenses 5:17',
-      categorias: ['biblicos', 'lar', 'motivacionais'],
-      descricao: 'Arte decorativa com a mensagem “Orai sem Cessar”, inspirada em 1 Tessalonicenses 5:17. Consulte detalhes e disponibilidade exclusivamente pelo Instagram.'
-    },
-    lampada: {
-      titulo: 'Lâmpada para os meus pés',
-      imagem: './quadro-lampada-palavra.png',
-      referencia: 'Salmos 119:105',
-      categorias: ['biblicos', 'lar', 'motivacionais'],
-      descricao: 'Arte decorativa com a mensagem “Lâmpada para os meus pés é a tua Palavra”, inspirada em Salmos 119:105. Consulte detalhes e disponibilidade exclusivamente pelo Instagram.'
-    }
-  };
-  const botoesCategoria = [...document.querySelectorAll('[data-categoria]')];
-  const quadros = [...document.querySelectorAll('[data-quadro]')];
+  const quadros = [{"code":"Q001","ref":"Mateus 7:7–12","title":"Batei e a Porta","desc":"Batei, e a porta vos será aberta.","file":"quadro-q001-mateus-7-7-12.webp"},{"code":"Q002","ref":"João 12:12–19","title":"Hosana","desc":"Bendito o que vem em nome do Senhor!","file":"quadro-q002-joao-12-12-19.webp"},{"code":"Q003","ref":"Salmos 119:105","title":"Lâmpada para os meus pés","desc":"Lâmpada para os meus pés é a tua Palavra.","file":"quadro-q003-salmos-119-105.webp"},{"code":"Q004","ref":"Mateus 28:19–20","title":"Ide e Pregai","desc":"Ide e pregai.","file":"quadro-q004-mateus-28-19-20.webp"},{"code":"Q005","ref":"Mateus 6:33","title":"Buscai primeiro o Reino de Deus","desc":"Buscai primeiro o Reino de Deus.","file":"quadro-q005-mateus-6-33.webp"},{"code":"Q006","ref":"Lucas 10:41–42","title":"Eu escolho a boa parte","desc":"Eu escolho a boa parte.","file":"quadro-q006-lucas-10-41-42.webp"},{"code":"Q007","ref":"Mateus 3:17","title":"Este é o meu Filho amado","desc":"Este é o meu Filho amado, em quem me agrado.","file":"quadro-q007-mateus-3-17.webp"},{"code":"Q008","ref":"Marcos 7:34–35","title":"Efatá, abra-se!","desc":"Efatá, abra-se!","file":"quadro-q008-marcos-7-34-35.webp"},{"code":"Q009","ref":"João 1:48","title":"Eu vi você debaixo da figueira","desc":"Eu vi você, debaixo da figueira.","file":"quadro-q009-joao-1-48.webp"},{"code":"Q010","ref":"Marcos 5:34","title":"Filha, sua fé te curou","desc":"Filha, sua fé te curou. Vá em paz. Seu sofrimento acabou.","file":"quadro-q010-marcos-5-34.webp"}];
+  const galeria = document.getElementById('galeriaQuadros');
   const modal = document.getElementById('modalQuadro');
   const modalImagem = document.getElementById('modalImagem');
+  const modalCodigo = document.getElementById('modalCodigo');
   const modalTitulo = document.getElementById('modalTitulo');
   const modalDescricao = document.getElementById('modalDescricao');
   const modalInstagram = document.getElementById('modalInstagram');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  galeria.innerHTML = quadros.map(item => `
+    <article class="quadro-visitante">
+      <button class="quadro-visitante-imagem" type="button" data-quadro-codigo="${esc(item.code)}" aria-label="Ampliar arte ${esc(item.code)} — ${esc(item.ref)}">
+        <img src="./${esc(item.file)}" alt="${esc(item.title)}" loading="lazy">
+      </button>
+      <div class="quadro-visitante-info">
+        <span class="quadro-visitante-codigo">${esc(item.code)}</span>
+        <span class="quadro-visitante-ref">${esc(item.ref)}</span>
+        <span class="quadro-visitante-desc">${esc(item.desc)}</span>
+      </div>
+    </article>
+  `).join('');
+
   const fechar = () => {
     modal.classList.remove('aberto');
+    modalImagem.src = '';
     document.body.style.overflow = '';
   };
-  botoesCategoria.forEach(botao => botao.addEventListener('click', () => {
-    const categoria = botao.dataset.categoria;
-    botoesCategoria.forEach(item => item.setAttribute('aria-pressed', String(item === botao)));
-    quadros.forEach(card => {
-      const item = catalogo[card.dataset.quadro];
-      card.hidden = !(categoria === 'todos' || item.categorias.includes(categoria));
-    });
-    const nenhum = document.getElementById('semResultados');
-    if (nenhum) nenhum.hidden = quadros.every(card => card.hidden);
-  }));
-  quadros.forEach(card => card.addEventListener('click', () => {
-    const item = catalogo[card.dataset.quadro];
+  galeria.addEventListener('click', event => {
+    const btn = event.target.closest('[data-quadro-codigo]');
+    if (!btn) return;
+    const item = quadros.find(q => q.code === btn.dataset.quadroCodigo);
     if (!item) return;
-    modalImagem.src = item.imagem;
-    modalImagem.alt = item.titulo;
-    modalTitulo.textContent = item.titulo;
-    modalDescricao.textContent = item.referencia + ' — ' + item.descricao;
+    modalImagem.src = './' + item.file;
+    modalImagem.alt = item.title + ' — ' + item.code;
+    modalCodigo.textContent = item.code + ' · ' + item.ref;
+    modalTitulo.textContent = item.title;
+    modalDescricao.textContent = item.desc;
     modalInstagram.href = instagram;
     modal.classList.add('aberto');
     document.body.style.overflow = 'hidden';
-  }));
+    document.getElementById('fecharModal').focus();
+  });
   document.getElementById('fecharModal').addEventListener('click', fechar);
   modal.addEventListener('click', event => { if (event.target === modal) fechar(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') fechar(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('aberto')) fechar(); });
 })();
 </script>
 </body>
