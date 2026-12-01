@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v135-galeria-quadros-q001-q010';
+const CACHE_VERSION = 'cara-app-v136-pregacao-mente-de-cristo';
 
 const APP_SHELL = [
   './',
@@ -45,6 +45,7 @@ const APP_SHELL = [
   './pregacao-biblia.jpg',
   './banner-jejum-proposito.png',
   './banner-tres-coisas-trabalho-de-deus.png',
+  './banner-mente-de-cristo.png',
   './galeria.html',
   './banner-galeria.png',
   './tesouraria.html',
