@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v136-pregacao-mente-de-cristo';
+const CACHE_VERSION = 'cara-app-v137-louvor-feedback';
 
 const APP_SHELL = [
   './',
