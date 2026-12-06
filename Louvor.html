@@ -1,0 +1,4809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>CARA Louvor</title>
+
+
+  <!-- ÍCONE / ATALHO DO CARA LOUVOR -->
+  <meta name="theme-color" content="#051326">
+  <meta name="application-name" content="CARA Louvor">
+  <meta name="apple-mobile-web-app-title" content="CARA Louvor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="https://drive.google.com/thumbnail?id=1TI-K49OA4nBa3z3lAYV-FNQxHVldQtKi&sz=w192"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    sizes="192x192"
+    href="https://drive.google.com/thumbnail?id=1TI-K49OA4nBa3z3lAYV-FNQxHVldQtKi&sz=w192"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+      color: #1b1b1b;
+    }
+
+    .topo {
+      background: #ffffff;
+      text-align: center;
+      padding: 22px 20px 18px;
+      border-bottom: 3px solid #c8952d;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+
+    .topo {
+      position: relative;
+    }
+
+    .voltar-app-principal {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border: 1px solid rgba(200,149,45,.55);
+      border-radius: 10px;
+      background: rgba(5,18,24,.72);
+      color: #f1d38a;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    .voltar-app-principal:active {
+      transform: scale(.98);
+    }
+
+    .logo-cara {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      margin: 0 auto 14px;
+    }
+
+    .topo h1 {
+      margin: 5px 0 0;
+      font-size: 20px;
+      color: #a87517;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .conteudo {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .tela {
+      display: none;
+    }
+
+    .tela.ativa {
+      display: block;
+    }
+
+    .boas-vindas {
+      margin-bottom: 25px;
+    }
+
+    .boas-vindas h2 {
+      margin: 0 0 7px;
+      font-size: 25px;
+    }
+
+    .boas-vindas p {
+      margin: 0;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .titulo-area {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a87517;
+      margin: 30px 0 12px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 19px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border: 1px solid #eeeeee;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 16px rgba(0,0,0,0.11);
+    }
+
+    .icone {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 12px;
+      background: #f7f1e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      margin-right: 15px;
+    }
+
+    .card-texto {
+      flex: 1;
+    }
+
+    .card h3 {
+      margin: 0 0 5px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .seta {
+      margin-left: 10px;
+      color: #c8952d;
+      font-size: 22px;
+    }
+
+    .cabecalho-tela {
+      display: flex;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .cabecalho-tela h2 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .voltar {
+      border: none;
+      background: #eeeeee;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      margin-right: 12px;
+    }
+
+    .formulario,
+    .detalhe,
+    .login-box {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border: 1px solid #eeeeee;
+    }
+
+    .campo {
+      margin-bottom: 16px;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .campo input,
+    .campo textarea,
+    .campo select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 9px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .campo textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    #cifra {
+      min-height: 220px;
+      font-family: "Courier New", monospace;
+    }
+
+    .botao {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .botao-dourado {
+      background: #c8952d;
+      color: #ffffff;
+    }
+
+    .botao-cinza {
+      background: #eeeeee;
+      color: #333333;
+    }
+
+    .mensagem {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .mensagem-sucesso {
+      display: block;
+      background: #e7f7ec;
+      color: #1d6b35;
+    }
+
+    .mensagem-erro {
+      display: block;
+      background: #fdeaea;
+      color: #9a1f1f;
+    }
+
+    .mensagem-processando {
+      display: block;
+      background: #faf4e7;
+      color: #8a6417;
+    }
+
+    .status-ministerio {
+      background: #faf7f1;
+      border: 1px solid #ead9b6;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-ministerio strong {
+      color: #a87517;
+    }
+
+    .pesquisa {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .louvor-item,
+    .repertorio-item,
+    .item-selecionado,
+    .usuario-item {
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #eeeeee;
+    }
+
+    .louvor-item,
+    .repertorio-item {
+      cursor: pointer;
+    }
+
+    .louvor-item h3,
+    .repertorio-item h3,
+    .usuario-item h3 {
+      margin: 0 0 5px;
+    }
+
+    .louvor-item p,
+    .repertorio-item p,
+    .usuario-item p {
+      margin: 4px 0;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    .tom,
+    .badge {
+      display: inline-block;
+      background: #f7f1e5;
+      color: #a87517;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 7px;
+    }
+
+    .abas-louvor {
+      display: flex;
+      background: #eeeeee;
+      padding: 4px;
+      border-radius: 10px;
+      margin-top: 22px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .aba-louvor {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .aba-louvor.ativa {
+      background: #ffffff;
+      color: #a87517;
+    }
+
+    .conteudo-louvor {
+      display: none;
+    }
+
+    .conteudo-louvor.ativo {
+      display: block;
+    }
+
+    .letra {
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    .cifra {
+      white-space: pre-wrap;
+      overflow-x: auto;
+      font-family: "Courier New", monospace;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .observacoes {
+      background: #faf7f1;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 15px;
+      white-space: pre-line;
+    }
+
+    .navegacao-louvor {
+      display: none;
+      margin: 20px 0;
+      padding: 12px;
+      background: #faf7f1;
+      border-radius: 12px;
+    }
+
+    .posicao-louvor {
+      text-align: center;
+      color: #a87517;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .botoes-navegacao {
+      display: flex;
+      gap: 8px;
+    }
+
+    .botoes-navegacao button {
+      flex: 1;
+      border: none;
+      border-radius: 9px;
+      padding: 11px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .selecionar-louvor {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .selecionar-louvor select {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 9px;
+    }
+
+    .botao-add {
+      border: none;
+      background: #c8952d;
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 0 18px;
+      font-size: 20px;
+    }
+
+    .item-topo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .numero {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f7f1e5;
+      color: #a87517;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .mini-input {
+      margin-top: 10px;
+    }
+
+    .mini-input input {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+    }
+
+    .item-acoes,
+    .usuario-acoes {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-acoes button,
+    .usuario-acoes button {
+      flex: 1;
+      border: none;
+      padding: 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-width: 120px;
+    }
+
+    .pin-box {
+      display: block;
+      margin-top: 12px;
+      padding: 12px;
+      background: #faf7f1;
+      border-radius: 10px;
+    }
+
+    .pin-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .pin-box-acoes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pin-box-acoes button {
+      flex: 1;
+      border: none;
+      padding: 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .vazio,
+    .carregando {
+      text-align: center;
+      color: #777777;
+      padding: 30px 15px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+      z-index: 99999;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s ease;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .toast.visivel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-sucesso {
+      background: #e8f7ec;
+      border: 1px solid #b8dfc1;
+      color: #17652f;
+    }
+
+    .toast-erro {
+      background: #fdeaea;
+      border: 1px solid #efb8b8;
+      color: #9c2020;
+    }
+
+    .toast-info {
+      background: #fff8e8;
+      border: 1px solid #ead39d;
+      color: #75520c;
+    }
+
+    .toast strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .rodape {
+      text-align: center;
+      padding: 25px 20px 35px;
+      color: #777777;
+      font-size: 12px;
+    }
+
+    .rodape strong {
+      color: #a87517;
+    }
+
+    @media (max-width: 500px) {
+      .logo-cara {
+        max-width: 340px;
+      }
+
+      .conteudo {
+        padding: 24px 15px 35px;
+      }
+
+      .selecionar-louvor {
+        flex-direction: column;
+      }
+
+      .botao-add {
+        height: 44px;
+      }
+    }
+  
+
+    /* =========================================================
+       NOVA IDENTIDADE VISUAL — APP C.A.R.A. / MINISTÉRIO DE LOUVOR
+       Mantém a lógica e as funções existentes; altera somente a UI.
+       ========================================================= */
+    :root {
+      --cara-bg: #071820;
+      --cara-bg-2: #0b222c;
+      --cara-surface: #102a35;
+      --cara-surface-2: #153541;
+      --cara-accent: #b17b00;
+      --cara-accent-2: #d5a62e;
+      --cara-text: #f7f5ef;
+      --cara-muted: #aebbc0;
+      --cara-line: rgba(213,166,46,.30);
+      --cara-input: #0b2029;
+    }
+
+    html { background: var(--cara-bg); }
+
+    body {
+      background: linear-gradient(180deg, #071820 0%, #0a2029 48%, #071820 100%);
+      color: var(--cara-text);
+      min-height: 100vh;
+      padding-bottom: 18px;
+    }
+
+    .topo {
+      background: linear-gradient(180deg, #0b222c 0%, #071820 100%);
+      border-bottom: 3px solid var(--cara-accent);
+      box-shadow: 0 8px 24px rgba(0,0,0,.24);
+      padding: 18px 18px 16px;
+    }
+
+    .logo-cara {
+      max-width: 360px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+    }
+
+    .topo h1 {
+      color: var(--cara-accent-2);
+      font-size: 18px;
+      letter-spacing: 1.7px;
+    }
+
+    .conteudo {
+      max-width: 760px;
+      padding: 26px 16px 42px;
+    }
+
+    .boas-vindas h2,
+    .cabecalho-tela h2,
+    .card h3,
+    .louvor-item h3,
+    .repertorio-item h3,
+    .usuario-item h3,
+    .formulario h3,
+    .detalhe h2,
+    .login-box h3 {
+      color: var(--cara-text);
+    }
+
+    .boas-vindas p,
+    .card p,
+    .louvor-item p,
+    .repertorio-item p,
+    .usuario-item p,
+    .rodape,
+    .vazio,
+    .carregando {
+      color: var(--cara-muted);
+    }
+
+    .titulo-area {
+      color: var(--cara-accent-2);
+      margin-top: 28px;
+    }
+
+    .card,
+    .formulario,
+    .detalhe,
+    .login-box,
+    .louvor-item,
+    .repertorio-item,
+    .item-selecionado,
+    .usuario-item {
+      background: linear-gradient(145deg, var(--cara-surface-2), var(--cara-surface));
+      border: 1px solid rgba(255,255,255,.07);
+      box-shadow: 0 8px 20px rgba(0,0,0,.20);
+    }
+
+    .card {
+      border-left: 4px solid var(--cara-accent);
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 26px rgba(0,0,0,.28);
+      border-color: var(--cara-line);
+    }
+
+    .icone {
+      background: linear-gradient(145deg, #8d6200, #b17b00);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
+    }
+
+    .seta,
+    .status-ministerio strong,
+    .posicao-louvor,
+    .rodape strong {
+      color: var(--cara-accent-2);
+    }
+
+    .voltar {
+      background: var(--cara-surface-2);
+      color: var(--cara-accent-2);
+      border: 1px solid var(--cara-line);
+    }
+
+    .campo label { color: #e9edf0; }
+
+    .campo input,
+    .campo textarea,
+    .campo select,
+    .pesquisa,
+    .selecionar-louvor select,
+    .mini-input input,
+    .pin-box input {
+      background: var(--cara-input);
+      color: var(--cara-text);
+      border: 1px solid #284550;
+      outline: none;
+    }
+
+    .campo input:focus,
+    .campo textarea:focus,
+    .campo select:focus,
+    .pesquisa:focus,
+    .selecionar-louvor select:focus,
+    .mini-input input:focus,
+    .pin-box input:focus {
+      border-color: var(--cara-accent-2);
+      box-shadow: 0 0 0 3px rgba(213,166,46,.12);
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: #80949d; }
+
+    .botao-dourado,
+    .botao-add {
+      background: linear-gradient(135deg, #8d6200, #b17b00);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(177,123,0,.20);
+    }
+
+    .botao-cinza,
+    .botoes-navegacao button,
+    .item-acoes button,
+    .usuario-acoes button,
+    .pin-box-acoes button {
+      background: #18333e;
+      color: var(--cara-text);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .status-ministerio,
+    .observacoes,
+    .navegacao-louvor,
+    .pin-box {
+      background: #0c252f;
+      color: var(--cara-text);
+      border: 1px solid var(--cara-line);
+    }
+
+    .tom,
+    .badge,
+    .numero {
+      background: rgba(177,123,0,.18);
+      color: var(--cara-accent-2);
+      border: 1px solid rgba(213,166,46,.20);
+    }
+
+    .abas-louvor {
+      background: #081b23;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .aba-louvor { color: var(--cara-muted); }
+
+    .aba-louvor.ativa {
+      background: var(--cara-accent);
+      color: #fff;
+    }
+
+    .letra,
+    .cifra,
+    #detalheCantor,
+    #repDetalheInfo { color: #edf1f2; }
+
+    .rodape {
+      border-top: 1px solid rgba(255,255,255,.06);
+      background: #06151b;
+    }
+
+    .toast-info {
+      background: #1d2c24;
+      border-color: #8b742e;
+      color: #f4dda1;
+    }
+
+    @media (max-width: 500px) {
+      .topo { padding: 14px 14px 13px; }
+      .logo-cara { max-width: 310px; }
+      .topo h1 { font-size: 16px; }
+      .conteudo { padding: 22px 14px 36px; }
+      .card { padding: 16px; border-radius: 14px; }
+      .icone { width: 46px; height: 46px; min-width: 46px; }
+      .boas-vindas h2 { font-size: 24px; }
+    }
+
+  
+
+    /* ======================================================
+       C.A.R.A. — IDENTIDADE VISUAL OFICIAL / LOUVOR
+       Mesmo padrão visual da Agenda, Mídia e módulos internos.
+       ====================================================== */
+    html, body {
+      background: #051326;
+      color: #FFFFFF;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .topo.topo-hero {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      background: #051326;
+      border-bottom: 0;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .banner-louvor {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .voltar-app-principal {
+      top: 14px;
+      left: 14px;
+      padding: 9px 13px;
+      border: 1px solid #FFFF00;
+      border-radius: 10px;
+      background: rgba(5,19,38,.82);
+      color: #FFFF00;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 4px 14px rgba(0,0,0,.22);
+    }
+
+    .conteudo {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 34px 22px 46px;
+    }
+
+    .boas-vindas {
+      margin-bottom: 28px;
+    }
+
+    .boas-vindas h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      color: #FFFFFF;
+    }
+
+    .boas-vindas p {
+      margin: 0;
+      color: #C7D5E3;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .titulo-area {
+      color: #FFFF00;
+      margin: 30px 0 13px;
+      font-size: 14px;
+      letter-spacing: 1.1px;
+    }
+
+    .card,
+    .formulario,
+    .detalhe,
+    .login-box {
+      background: #0B2340;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      color: #FFFFFF;
+    }
+
+    .card {
+      border-left: 4px solid #FFFF00;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.24);
+      background: #102D4D;
+    }
+
+    .icone {
+      background: #FFFF00;
+      color: #051326;
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      color: #FFFFFF;
+    }
+
+    .card p,
+    .mensagem,
+    .status-ministerio {
+      color: #C7D5E3;
+    }
+
+    .seta {
+      color: #FFFF00;
+    }
+
+    .cabecalho-tela h2,
+    .formulario h3,
+    .detalhe h3,
+    .login-box h3 {
+      color: #FFFFFF;
+    }
+
+    .voltar {
+      background: #102D4D;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .campo label {
+      color: #FFFFFF;
+    }
+
+    .campo input,
+    .campo textarea,
+    .campo select {
+      background: #071A30;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .campo input::placeholder,
+    .campo textarea::placeholder {
+      color: #8FA4B9;
+    }
+
+    .botao,
+    .botao-dourado {
+      background: #FFFF00 !important;
+      color: #051326 !important;
+      border: none;
+      box-shadow: none;
+    }
+
+    .botao:hover,
+    .botao-dourado:hover {
+      filter: brightness(.94);
+    }
+
+    .abas-louvor {
+      background: #071A30;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .aba-louvor {
+      color: #B9C8D6;
+    }
+
+    .aba-louvor.ativa {
+      background: #FFFF00;
+      color: #051326;
+    }
+
+    .letra,
+    .cifra,
+    #detalheCantor,
+    #repDetalheInfo {
+      color: #FFFFFF;
+    }
+
+    .rodape {
+      background: #040F1D;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #B9C8D6;
+    }
+
+    .rodape strong {
+      color: #FFFF00;
+    }
+
+    .toast-info {
+      background: #0B2340;
+      border-color: rgba(255,255,0,.35);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 700px) {
+      .banner-louvor {
+        min-height: 185px;
+        object-fit: cover;
+        object-position: center;
+      }
+      .conteudo {
+        padding: 28px 15px 40px;
+      }
+      .boas-vindas h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .voltar-app-principal {
+        top: 10px;
+        left: 10px;
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      .banner-louvor {
+        min-height: 155px;
+      }
+    }
+
+    /* v20 — padrão visual alinhado ao módulo Mídia */
+    .banner-fundamento-louvor { display:block; width:calc(100% - 64px); max-width:1450px; height:auto; margin:10px auto 0; border:0; border-radius:0; object-fit:cover; }
+    .divisoria-fluorescente { height:3px; width:100%; background:#FFFF00; margin:0; }
+    .boas-vindas { margin:0 0 22px; }
+    .boas-vindas h2 { display:block !important; color:#fff !important; font-size:clamp(25px,3vw,30px) !important; line-height:1.2; margin:0 0 8px !important; }
+    .boas-vindas p { margin-top:0; }
+    #telaInicial .titulo-area { margin-top:24px; }
+    #telaInicial .card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; }
+    #telaInicial .card-grid .card { margin:0; min-width:0; }
+    #areaMinisterio .card-grid { margin-top:12px; }
+    .menu-rapido-louvor { max-width:1216px; width:calc(100% - 44px); margin:12px auto 22px; padding:10px 12px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; background:#03101f; border:1px solid #123657; border-radius:18px; }
+    .menu-rapido-louvor button { appearance:none; border:0; background:transparent; color:#fff; min-height:52px; border-radius:10px; cursor:pointer; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+    .menu-rapido-louvor button span:first-child { font-size:22px; }
+    .menu-rapido-louvor button small { font-size:12px; }
+    .menu-rapido-louvor button.ativo { color:#FFFF00; }
+    @media(max-width:700px) { .banner-fundamento-louvor { width:calc(100% - 24px); margin-top:8px; border-radius:12px; } #telaInicial .card-grid { grid-template-columns:1fr; gap:12px; } .menu-rapido-louvor { width:calc(100% - 24px); margin-bottom:16px; } }
+
+
+
+    /* v25 — proporções e espaçamentos alinhados ao midia.html enviado como referência */
+    .topo.topo-hero {
+      position:relative !important; width:100% !important; aspect-ratio:2048 / 768 !important;
+      min-height:150px !important; height:auto !important; max-height:none !important;
+      padding:0 !important; overflow:hidden !important; background:#051326 !important;
+      border:0 !important; box-shadow:none !important;
+    }
+    .topo.topo-hero .banner-louvor {
+      display:block !important; width:100% !important; height:100% !important;
+      min-height:0 !important; max-height:none !important; object-fit:contain !important;
+      object-position:center !important;
+    }
+    .voltar-app-principal { top:12px !important; left:14px !important; }
+    .banner-fundamento-louvor {
+      display:block !important; width:min(1220px, calc(100% - 128px)) !important;
+      max-width:1220px !important; height:auto !important; margin:16px auto 0 !important;
+      border:1px solid #CCFF00 !important; border-radius:15px !important; object-fit:contain !important;
+    }
+    .divisoria-fluorescente { height:3px !important; width:100% !important; background:#CCFF00 !important; margin:0 !important; }
+    .conteudo { width:min(1120px, calc(100% - 28px)) !important; max-width:1120px !important; padding:28px 0 110px !important; }
+    #telaInicial .titulo-area { margin-top:28px !important; }
+    #telaInicial .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:13px !important; }
+    .menu-rapido-louvor { position:fixed !important; z-index:1000 !important; left:50% !important; bottom:0 !important; transform:translateX(-50%) !important; width:100% !important; max-width:900px !important; margin:0 !important; padding:5px 8px max(5px, env(safe-area-inset-bottom)) !important; min-height:76px !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:0 !important; background:linear-gradient(135deg,#06141a,#091c24) !important; border:1px solid #ffff0014 !important; border-bottom:0 !important; border-radius:24px 24px 0 0 !important; box-shadow:0 -6px 24px #0005 !important; }
+    .menu-rapido-louvor button { min-height:64px !important; font-size:12px !important; }
+    .menu-rapido-louvor button span:first-child { font-size:22px !important; }
+    .menu-rapido-louvor button.ativo { color:#CCFF00 !important; }
+    .louvor-quick-overlay { display:none; position:fixed; inset:0; z-index:1200; background:#0009; align-items:flex-end; justify-content:center; padding:16px; }
+    .louvor-quick-overlay.aberto { display:flex; }
+    .louvor-quick-panel { width:min(520px,100%); max-height:75vh; overflow:auto; padding:18px; border:1px solid #25445d; border-radius:20px; background:#071827; color:#fff; box-shadow:0 20px 60px #0008; }
+    .louvor-quick-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .louvor-quick-head h2 { margin:0; font-size:19px; }
+    .louvor-quick-close { border:0; background:#102b43; color:#fff; border-radius:10px; padding:8px 12px; font-size:20px; }
+    .louvor-quick-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .louvor-quick-links a { display:flex; align-items:center; gap:10px; padding:13px; border-radius:13px; background:#0b2039; border:1px solid #ffffff14; color:#fff; text-decoration:none; font-weight:800; font-size:13px; }
+    @media(max-width:720px) {
+      .topo.topo-hero { aspect-ratio:2048 / 768 !important; min-height:0 !important; max-height:none !important; }
+      .voltar-app-principal { top:9px !important; left:9px !important; padding:8px 11px !important; font-size:12px !important; }
+      .banner-fundamento-louvor { width:calc(100% - 28px) !important; margin:12px auto 0 !important; border-radius:12px !important; }
+      .conteudo { width:calc(100% - 28px) !important; padding:22px 0 100px !important; }
+      #telaInicial .card-grid { grid-template-columns:1fr !important; gap:12px !important; }
+      .menu-rapido-louvor { min-height:72px !important; border-radius:19px 19px 0 0 !important; }
+    }
+    @media(max-width:420px) { .louvor-quick-links { grid-template-columns:1fr; } }
+
+
+    /* v28 — proporções alinhadas ao midia.html; sem avisos redundantes */
+    :root { --cara-bg:#051326; --cara-accent:#CCFF00; }
+    html, body { margin:0 !important; background:#051326 !important; color:#fff !important; }
+    body { min-height:100vh !important; padding-bottom:92px !important; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important; }
+
+    /* Banner principal: mesma proporção e tratamento do hero de midia.html */
+    .topo.topo-hero {
+      position:relative !important; display:block !important; width:100% !important;
+      aspect-ratio:2048 / 768 !important; height:auto !important; min-height:150px !important;
+      max-height:none !important; padding:0 !important; margin:0 !important;
+      overflow:hidden !important; background:#051326 !important;
+      border:0 !important; box-shadow:none !important;
+    }
+    .topo.topo-hero .banner-louvor {
+      display:block !important; width:100% !important; height:100% !important;
+      max-height:none !important; min-height:0 !important; object-fit:contain !important;
+      object-position:center !important; margin:0 !important; border:0 !important; border-radius:0 !important;
+    }
+    .voltar-app-principal {
+      position:absolute !important; top:12px !important; left:14px !important; z-index:5 !important;
+      display:inline-flex !important; align-items:center !important; justify-content:center !important;
+      min-height:42px !important; padding:10px 15px !important; border:1px solid #CCFF00 !important;
+      border-radius:13px !important; background:#051326 !important; color:#CCFF00 !important;
+      font-weight:900 !important; text-decoration:none !important; box-shadow:0 6px 18px #0008 !important;
+    }
+    .divisoria-fluorescente { height:3px !important; width:100% !important; background:#CCFF00 !important; margin:0 !important; }
+
+    /* Banner bíblico: largura/margens compatíveis com o banner de fundamento da Mídia.
+       A arte já contém sua própria moldura; não acrescentar outra borda via CSS. */
+    .banner-fundamento-louvor {
+      display:block !important; width:min(1220px, calc(100% - 128px)) !important;
+      max-width:1220px !important; height:auto !important; aspect-ratio:739 / 171 !important;
+      object-fit:contain !important; margin:16px auto 0 !important; padding:0 !important;
+      border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    }
+    .conteudo {
+      display:block !important; width:min(1120px,calc(100% - 28px)) !important; max-width:1120px !important;
+      margin:0 auto !important; padding:28px 0 100px !important; background:transparent !important;
+    }
+    #telaInicial .boas-vindas { margin:0 0 22px !important; }
+    #telaInicial .boas-vindas h2 { display:block !important; margin:0 0 7px !important; color:#fff !important; font-size:clamp(25px,3vw,35px) !important; line-height:1.2 !important; }
+    #telaInicial .boas-vindas p { margin:0 !important; color:#aebdce !important; line-height:1.5 !important; }
+    .titulo-area { color:#CCFF00 !important; font-size:11px !important; font-weight:900 !important; letter-spacing:1.8px !important; margin:26px 0 10px !important; }
+    #telaInicial .card-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:13px !important; }
+    #telaInicial .card-grid .card { min-width:0 !important; margin:0 !important; }
+    .card {
+      display:flex !important; align-items:center !important; gap:14px !important; min-height:92px !important;
+      padding:16px !important; border:1px solid rgba(255,255,255,.09) !important;
+      border-left:4px solid #CCFF00 !important; border-radius:17px !important;
+      background:linear-gradient(145deg,#0e2948,#0b2039) !important; color:#fff !important;
+      box-shadow:0 10px 24px #0003 !important; cursor:pointer !important;
+    }
+    .icone { width:52px !important; height:52px !important; min-width:52px !important; margin:0 !important; display:grid !important; place-items:center !important; border-radius:14px !important; background:#CCFF00 !important; color:#061326 !important; font-size:27px !important; }
+    .card-texto { flex:1 !important; min-width:0 !important; }
+    .card h3 { margin:0 0 5px !important; color:#fff !important; font-size:16px !important; line-height:1.25 !important; }
+    .card p { margin:0 !important; color:#d3dfeb !important; font-size:13px !important; line-height:1.4 !important; }
+    .seta { margin-left:4px !important; color:#CCFF00 !important; font-size:25px !important; }
+    .login-box, .formulario, .detalhe { background:#0b2039 !important; color:#fff !important; border:1px solid #ffffff18 !important; border-radius:17px !important; box-shadow:0 10px 24px #0003 !important; }
+
+    /* Menu rápido: Início, Avisos e Mais, igual ao módulo Mídia */
+    .menu-rapido-louvor {
+      position:fixed !important; z-index:1000 !important; left:50% !important; bottom:0 !important;
+      transform:translateX(-50%) !important; width:100% !important; max-width:900px !important;
+      margin:0 !important; padding:5px 8px max(5px,env(safe-area-inset-bottom)) !important;
+      min-height:76px !important; display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      gap:0 !important; background:linear-gradient(135deg,#06141a,#091c24) !important;
+      border:1px solid #ffff0014 !important; border-bottom:0 !important; border-radius:24px 24px 0 0 !important;
+      box-shadow:0 -6px 24px #0005 !important;
+    }
+    .menu-rapido-louvor button { appearance:none !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:5px !important; min-width:0 !important; min-height:64px !important; padding:4px !important; border:0 !important; background:transparent !important; color:#eee !important; font:inherit !important; cursor:pointer !important; }
+    .menu-rapido-louvor button span:first-child { font-size:23px !important; line-height:1 !important; }
+    .menu-rapido-louvor button small { font-size:11px !important; }
+    .menu-rapido-louvor button.ativo { color:#CCFF00 !important; font-weight:900 !important; }
+    .rodape { display:none !important; }
+    .louvor-quick-overlay { z-index:1200 !important; }
+
+    @media(max-width:720px) {
+      body { padding-bottom:86px !important; }
+      .topo.topo-hero { aspect-ratio:2048 / 768 !important; min-height:0 !important; max-height:none !important; }
+      .voltar-app-principal { top:9px !important; left:9px !important; min-height:36px !important; padding:7px 10px !important; font-size:12px !important; }
+      .banner-fundamento-louvor { width:calc(100% - 28px) !important; max-width:none !important; margin:10px auto 0 !important; aspect-ratio:739 / 171 !important; }
+      .conteudo { width:calc(100% - 28px) !important; padding:22px 0 96px !important; }
+      #telaInicial .card-grid { grid-template-columns:1fr !important; gap:11px !important; }
+      .titulo-area { margin-top:23px !important; }
+      .card { min-height:82px !important; padding:13px !important; gap:11px !important; }
+      .icone { width:48px !important; height:48px !important; min-width:48px !important; font-size:24px !important; }
+      .menu-rapido-louvor { min-height:72px !important; border-radius:19px 19px 0 0 !important; }
+      .menu-rapido-louvor button { min-height:60px !important; }
+    }
+    @media(max-width:420px) {
+      .banner-fundamento-louvor { width:calc(100% - 20px) !important; }
+      .card h3 { font-size:15px !important; }
+      .card p { font-size:12px !important; }
+      .louvor-quick-links { grid-template-columns:1fr !important; }
+    }
+
+
+    /* v31 — hero horizontal, na proporção visual do banner de midia.html.
+       O arquivo de arte é recortado verticalmente pelo centro, sem aumentar a página. */
+    .topo.topo-hero {
+      display:block !important;
+      position:relative !important;
+      width:100% !important;
+      height:min(510px, calc(100vw * 510 / 1900)) !important;
+      min-height:0 !important;
+      max-height:510px !important;
+      aspect-ratio:1900 / 510 !important;
+      padding:0 !important;
+      margin:0 !important;
+      overflow:hidden !important;
+      background:#051326 !important;
+      border:0 !important;
+      box-shadow:none !important;
+    }
+    .topo.topo-hero .banner-louvor {
+      display:block !important;
+      position:absolute !important;
+      inset:0 !important;
+      width:100% !important;
+      height:100% !important;
+      min-height:0 !important;
+      max-height:none !important;
+      object-fit:contain !important;
+      object-position:center !important;
+      margin:0 !important;
+      padding:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+    }
+    .banner-fundamento-louvor {
+      display:block !important;
+      width:min(1220px, calc(100% - 128px)) !important;
+      max-width:1220px !important;
+      height:auto !important;
+      aspect-ratio:739 / 171 !important;
+      object-fit:contain !important;
+      margin:16px auto 0 !important;
+      padding:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    @media(max-width:720px) {
+      .topo.topo-hero {
+        height:calc(100vw * 510 / 1900) !important;
+        min-height:0 !important;
+        max-height:none !important;
+        aspect-ratio:1900 / 510 !important;
+      }
+      .voltar-app-principal {
+        top:9px !important; left:9px !important;
+        min-height:36px !important; padding:7px 10px !important;
+        font-size:12px !important;
+      }
+      .banner-fundamento-louvor {
+        width:calc(100% - 28px) !important;
+        max-width:none !important;
+        margin:10px auto 0 !important;
+        aspect-ratio:739 / 171 !important;
+      }
+    }
+    @media(max-width:420px) {
+      .banner-fundamento-louvor { width:calc(100% - 20px) !important; }
+    }
+
+
+    /* v32 — banner de fundamento compacto, na mesma altura visual do midia.html. */
+    .banner-fundamento-louvor {
+      display:block !important;
+      width:min(1220px, calc(100% - 128px)) !important;
+      max-width:1220px !important;
+      height:auto !important;
+      aspect-ratio:739 / 97 !important;
+      object-fit:contain !important;
+      margin:10px auto 0 !important;
+      padding:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    @media(max-width:720px) {
+      .banner-fundamento-louvor {
+        width:calc(100% - 28px) !important;
+        max-width:none !important;
+        aspect-ratio:739 / 97 !important;
+        margin:8px auto 0 !important;
+      }
+    }
+    @media(max-width:420px) {
+      .banner-fundamento-louvor { width:calc(100% - 20px) !important; }
+    }
+  
+/* v33 — banner de fundamento com a mesma largura visual do fundamento de Mídia */
+.banner-fundamento-louvor {
+  display:block !important;
+  width:calc(100% - 128px) !important;
+  max-width:1220px !important;
+  height:auto !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  margin:10px auto 0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+@media (max-width:720px) {
+  .banner-fundamento-louvor {
+    width:calc(100% - 28px) !important;
+    max-width:none !important;
+    height:auto !important;
+    aspect-ratio:auto !important;
+    margin:8px auto 0 !important;
+  }
+}
+@media (max-width:420px) {
+  .banner-fundamento-louvor { width:calc(100% - 20px) !important; }
+}
+
+
+/* v34 — fundamento do Louvor no mesmo padrão de composição do fundamento da Mídia */
+.fundamento-louvor {
+  position:relative !important;
+  isolation:isolate !important;
+  display:flex !important;
+  align-items:center !important;
+  width:min(1220px,calc(100% - 128px)) !important;
+  aspect-ratio:1478 / 194 !important;
+  min-height:0 !important;
+  margin:14px auto 20px !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:1px solid rgba(204,255,0,.72) !important;
+  border-radius:17px !important;
+  background:#051326 !important;
+  box-shadow:none !important;
+}
+.fundamento-louvor__imagem {
+  position:absolute !important;
+  z-index:0 !important;
+  inset:0 0 0 43% !important;
+  background-image:linear-gradient(90deg,#05132600 0%,#05132600 68%,#05132618 100%),url('./banner-fundamento-louvor.png') !important;
+  background-repeat:no-repeat !important;
+  background-position:center,right center !important;
+  background-size:100% 100%,200% 100% !important;
+  opacity:1 !important;
+}
+.fundamento-louvor::before {
+  content:"" !important;
+  position:absolute !important;
+  z-index:1 !important;
+  inset:0 !important;
+  background:linear-gradient(90deg,#051326 0%,#051326 35%,rgba(5,19,38,.92) 43%,rgba(5,19,38,.16) 67%,rgba(5,19,38,0) 100%) !important;
+  pointer-events:none !important;
+}
+.fundamento-louvor__texto {
+  position:relative !important;
+  z-index:2 !important;
+  width:58% !important;
+  padding:10px 20px 10px 5.2% !important;
+  text-align:center !important;
+  color:#fff !important;
+  text-shadow:0 1px 3px #0008 !important;
+}
+.fundamento-louvor__texto h2 {
+  margin:0 0 5px !important;
+  color:#fff !important;
+  font-size:clamp(15px,2.15vw,30px) !important;
+  font-weight:850 !important;
+  font-style:italic !important;
+  line-height:1.12 !important;
+}
+.fundamento-louvor__texto h2 span,
+.fundamento-louvor__texto strong { color:#CCFF00 !important; }
+.fundamento-louvor__texto p {
+  margin:5px 0 !important;
+  color:#eef3f8 !important;
+  font-size:clamp(10px,1.25vw,17px) !important;
+  font-style:italic !important;
+  line-height:1.25 !important;
+}
+.fundamento-louvor__texto strong {
+  display:block !important;
+  margin-top:4px !important;
+  font-size:clamp(11px,1.5vw,20px) !important;
+  font-weight:500 !important;
+}
+@media(max-width:720px) {
+  .fundamento-louvor {
+    width:calc(100% - 28px) !important;
+    aspect-ratio:1478 / 250 !important;
+    margin:10px auto 16px !important;
+    border-radius:13px !important;
+  }
+  .fundamento-louvor__imagem { inset:0 0 0 40% !important; }
+  .fundamento-louvor::before {
+    background:linear-gradient(90deg,#051326 0%,#051326 30%,rgba(5,19,38,.88) 43%,rgba(5,19,38,.18) 75%,rgba(5,19,38,.04) 100%) !important;
+  }
+  .fundamento-louvor__texto { width:64% !important; padding:8px 6px 8px 9px !important; }
+  .fundamento-louvor__texto h2 { font-size:clamp(13px,3.3vw,22px) !important; margin-bottom:4px !important; }
+  .fundamento-louvor__texto p { font-size:clamp(9px,2vw,13px) !important; margin:4px 0 !important; }
+  .fundamento-louvor__texto strong { font-size:clamp(10px,2.3vw,15px) !important; }
+}
+@media(max-width:420px) {
+  .fundamento-louvor { width:calc(100% - 20px) !important; aspect-ratio:1478 / 300 !important; }
+  .fundamento-louvor__imagem { inset:0 0 0 38% !important; }
+  .fundamento-louvor__texto { width:68% !important; padding-left:7px !important; }
+  .fundamento-louvor__texto h2 { font-size:clamp(12px,3.5vw,15px) !important; }
+  .fundamento-louvor__texto p { font-size:clamp(8px,2.35vw,10px) !important; }
+  .fundamento-louvor__texto strong { font-size:clamp(9px,2.6vw,11px) !important; }
+}
+
+
+
+/* v35 — correção do banner de fundamento: fotografia sem zoom exagerado,
+   sem deformação e mantendo a composição horizontal da referência. */
+.fundamento-louvor {
+  width:min(1220px,calc(100% - 128px)) !important;
+  aspect-ratio:1365 / 187 !important;
+  height:auto !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+.fundamento-louvor__imagem {
+  inset:0 0 0 43% !important;
+  background-position:center,right center !important;
+  /* Antes estava em 200% 100%, ampliando e cortando demais a foto. */
+  background-size:100% 100%,auto 100% !important;
+  background-repeat:no-repeat !important;
+}
+.fundamento-louvor::before {
+  background:linear-gradient(90deg,
+    #051326 0%,
+    #051326 31%,
+    rgba(5,19,38,.90) 43%,
+    rgba(5,19,38,.24) 66%,
+    rgba(5,19,38,0) 100%) !important;
+}
+.fundamento-louvor__texto {
+  width:58% !important;
+  padding:8px 20px 8px 4.5% !important;
+}
+@media(max-width:720px) {
+  .fundamento-louvor {
+    width:calc(100% - 28px) !important;
+    aspect-ratio:739 / 171 !important;
+    margin:10px auto 16px !important;
+    border-radius:13px !important;
+  }
+  .fundamento-louvor__imagem {
+    inset:0 0 0 38% !important;
+    background-size:100% 100%,auto 100% !important;
+    background-position:center,right center !important;
+  }
+  .fundamento-louvor::before {
+    background:linear-gradient(90deg,
+      #051326 0%,
+      #051326 29%,
+      rgba(5,19,38,.91) 43%,
+      rgba(5,19,38,.32) 72%,
+      rgba(5,19,38,.08) 100%) !important;
+  }
+  .fundamento-louvor__texto {
+    width:68% !important;
+    padding:6px 6px 6px 8px !important;
+  }
+  .fundamento-louvor__texto h2 { font-size:clamp(12px,3.3vw,20px) !important; }
+  .fundamento-louvor__texto p { font-size:clamp(8px,2vw,12px) !important; }
+  .fundamento-louvor__texto strong { font-size:clamp(9px,2.3vw,14px) !important; }
+}
+@media(max-width:420px) {
+  .fundamento-louvor { width:calc(100% - 20px) !important; }
+  .fundamento-louvor__imagem { inset:0 0 0 36% !important; }
+  .fundamento-louvor__texto { width:70% !important; padding-left:5px !important; }
+}
+
+
+
+    /* v36 — arte aprovada como imagem única: sem texto duplicado, zoom ou recorte. */
+    .fundamento-louvor {
+      display:block !important; position:relative !important; isolation:auto !important;
+      width:min(1478px,calc(100% - 128px)) !important; max-width:1478px !important;
+      height:auto !important; aspect-ratio:auto !important; min-height:0 !important;
+      margin:14px auto 20px !important; padding:0 !important; overflow:hidden !important;
+      border:0 !important; border-radius:0 !important; background:transparent !important;
+      box-shadow:none !important;
+    }
+    .fundamento-louvor::before { content:none !important; display:none !important; }
+    .fundamento-louvor__imagem, .fundamento-louvor__texto { display:none !important; }
+    .fundamento-louvor__arte {
+      display:block !important; width:100% !important; max-width:100% !important;
+      height:auto !important; aspect-ratio:auto !important; object-fit:contain !important;
+      object-position:center !important; margin:0 !important; padding:0 !important;
+      border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    }
+    @media(max-width:720px) {
+      .fundamento-louvor { width:calc(100% - 28px) !important; margin:10px auto 16px !important; }
+    }
+    @media(max-width:420px) {
+      .fundamento-louvor { width:calc(100% - 20px) !important; }
+    }
+
+  </style>
+
+<script>
+/* ==========================================================
+   C.A.R.A. — LOUVOR / API CENTRAL
+   O módulo usa a mesma sessão Google da aplicação principal.
+   ========================================================== */
+const API_CENTRAL = "https://script.google.com/macros/s/AKfycbwFGFIC3s9i6X7qsKzrfJju59Y0UXBrfS2UgNKx6P_htJWHkyguZTaceL9ohG30rAML/exec";
+const CHAVE_SESSAO_CARA = 'cara_sessao_token';
+
+function mensagemFalhaServidor(erro) {
+  const msg = (erro && erro.message) ? erro.message : String(erro || 'Falha de comunicação');
+  console.error('CARA Louvor API:', msg);
+  return msg;
+}
+
+async function postCentral(payload) {
+  const resposta = await fetch(API_CENTRAL, {
+    method: 'POST',
+    credentials: 'omit',
+    redirect: 'follow',
+    cache: 'no-store',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  });
+  if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+  return resposta.json();
+}
+
+async function getCentral(rota) {
+  const resposta = await fetch(API_CENTRAL + '?rota=' + encodeURIComponent(rota) + '&_=' + Date.now(), {
+    credentials: 'omit',
+    redirect: 'follow',
+    cache: 'no-store'
+  });
+  if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+  return resposta.json();
+}
+
+(function () {
+  function novoRunner(successHandler, failureHandler) {
+    return new Proxy({}, {
+      get(_target, prop) {
+        if (prop === 'withSuccessHandler') return (fn) => novoRunner(fn, failureHandler);
+        if (prop === 'withFailureHandler') return (fn) => novoRunner(successHandler, fn);
+        return (...args) => {
+          (async () => {
+            switch (String(prop)) {
+              case 'verificarSessao': {
+                const r = await postCentral({acao:'sessao', token:args[0]});
+                return r;
+              }
+              case 'cadastrarLouvor': {
+                const r = await postCentral({acao:'cadastrar-louvor', token:args[0], dados:args[1] || {}});
+                if (!r.sucesso) throw new Error(r.mensagem || r.erro || 'Não foi possível cadastrar o louvor.');
+                return r;
+              }
+              case 'cadastrarRepertorio': {
+                const r = await postCentral({acao:'cadastrar-repertorio', token:args[0], dados:args[1] || {}});
+                if (!r.sucesso) throw new Error(r.mensagem || r.erro || 'Não foi possível cadastrar o repertório.');
+                return r;
+              }
+              case 'listarLouvores': {
+                const r = await getCentral('louvores');
+                if (!r.sucesso) throw new Error(r.mensagem || r.erro || 'Não foi possível carregar os louvores.');
+                return r.louvores || [];
+              }
+              case 'listarRepertorios': {
+                const r = await getCentral('repertorios');
+                if (!r.sucesso) throw new Error(r.mensagem || r.erro || 'Não foi possível carregar os repertórios.');
+                return r.repertorios || [];
+              }
+              default:
+                throw new Error('A função ' + String(prop) + ' não faz mais parte do acesso centralizado do Louvor.');
+            }
+          })().then((dados) => {
+            if (typeof successHandler === 'function') successHandler(dados);
+          }).catch((erro) => {
+            if (typeof failureHandler === 'function') failureHandler(erro);
+            else console.error(erro);
+          });
+        };
+      }
+    });
+  }
+  window.google = window.google || {};
+  google.script = google.script || {};
+  Object.defineProperty(google.script, 'run', {get() { return novoRunner(null, null); }});
+})();
+</script>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+
+<style id="padrao-banner-agenda-v42">
+/* Padrao oficial: banners com a mesma proporcao da Agenda (2048 x 768). */
+.topo-hero { display:block !important; position:relative !important; width:100% !important; height:auto !important; min-height:0 !important; max-height:none !important; aspect-ratio:2048 / 768 !important; padding:0 !important; overflow:hidden !important; }
+.topo-hero .banner-louvor { display:block !important; position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; min-height:0 !important; max-height:none !important; margin:0 !important; object-fit:cover !important; object-position:center !important; }
+@media (max-width:600px) { .topo-hero { aspect-ratio:2048 / 768 !important; } }
+</style>
+
+<style id="cara-banner-header-unificado-v86">
+/* C.A.R.A. 3.0 v86 — cabeçalho visual corrigido para todas as áreas.
+   A arte tem a linha amarela colada à borda inferior; o HTML não desenha outra.
+   O texto “← Início” está desenhado na própria arte. Os links abaixo são hotspots invisíveis. */
+html, body {
+  margin: 0 !important;
+  padding-top: 0 !important;
+  background-color: #051326 !important;
+  overflow-x: hidden !important;
+}
+header.hero,
+header.topo,
+header.topo.topo-hero {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 3 / 1 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+}
+header.hero::before, header.hero::after,
+header.topo::before, header.topo::after,
+header.topo.topo-hero::before, header.topo.topo-hero::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+header.hero > img,
+header.topo > img,
+header.topo.topo-hero > img {
+  position: absolute !important;
+  display: block !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: fill !important;
+  object-position: center bottom !important;
+}
+/* Hide the HTML button visuals because the official artwork already contains one.
+   Keep only a transparent, keyboard-accessible click target over the artwork button. */
+header a.voltar,
+header a.voltar-app-principal,
+header a.hero-back,
+header a.back,
+header a.banner-hotspot,
+header a.hero-hotspot,
+header a.back-hotspot {
+  position: absolute !important;
+  z-index: 90 !important;
+  left: 1.5% !important;
+  top: 4.5% !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 11% !important;
+  height: 15% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  text-indent: -9999px !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+header a.voltar::before, header a.voltar::after,
+header a.voltar-app-principal::before, header a.voltar-app-principal::after,
+header a.hero-back::before, header a.hero-back::after,
+header a.back::before, header a.back::after,
+header a.banner-hotspot::before, header a.banner-hotspot::after,
+header a.hero-hotspot::before, header a.hero-hotspot::after,
+header a.back-hotspot::before, header a.back-hotspot::after {
+  content: none !important;
+  display: none !important;
+}
+header a:focus-visible {
+  outline: 2px solid #FFFF00 !important;
+  outline-offset: -2px !important;
+}
+/* Louvor: align the transparent click target with its artwork’s Início button. */
+header.topo.topo-hero a.voltar-app-principal {
+  left: 1.7% !important;
+  top: 6.8% !important;
+  width: 8.8% !important;
+  height: 10.5% !important;
+}
+/* The yellow footer stripe is inside each PNG. Remove all HTML duplicates immediately after it. */
+header + .divisoria-fluorescente,
+header + .separador-conteudo,
+header + .banner-separator,
+header + .linha-banner,
+header + .linha-amarela,
+header + .filete-banner {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+@media (max-width: 720px) {
+  header.hero, header.topo, header.topo.topo-hero {
+    width: 100% !important;
+    aspect-ratio: 3 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  header.topo.topo-hero a.voltar-app-principal {
+    left: 1.7% !important;
+    top: 6.8% !important;
+    width: 8.8% !important;
+    height: 10.5% !important;
+  }
+}
+</style>
+
+<style id="cara-louvor-banner-hotspot-v91">
+/* v91: proporção exata da arte e hotspot transparente alinhado ao botão impresso no PNG. */
+html, body { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; overflow-x:hidden !important; }
+html body #louvorHero.topo.topo-hero { display:block !important; position:relative !important; box-sizing:border-box !important; width:100% !important; max-width:none !important; height:auto !important; aspect-ratio:2172 / 724 !important; min-height:0 !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; overflow:hidden !important; line-height:0 !important; }
+html body #louvorHero.topo.topo-hero > img.banner-louvor { display:block !important; position:absolute !important; inset:0 !important; box-sizing:border-box !important; width:100% !important; max-width:none !important; height:100% !important; min-height:0 !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; object-fit:fill !important; object-position:left top !important; }
+html body #louvorHero.topo.topo-hero > a.louvor-banner-hotspot { position:absolute !important; display:block !important; z-index:999 !important; left:1.72% !important; top:6.9% !important; width:8.2% !important; height:10.2% !important; min-width:0 !important; min-height:0 !important; max-width:none !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:10px !important; background:transparent !important; color:transparent !important; font-size:0 !important; line-height:0 !important; text-indent:-9999px !important; text-decoration:none !important; text-shadow:none !important; box-shadow:none !important; transform:none !important; outline-offset:-2px !important; overflow:hidden !important; }
+html body #louvorHero.topo.topo-hero > a.louvor-banner-hotspot::before,
+html body #louvorHero.topo.topo-hero > a.louvor-banner-hotspot::after { content:none !important; display:none !important; }
+html body #louvorHero.topo.topo-hero > a.louvor-banner-hotspot:focus-visible { outline:2px solid #FFFF00 !important; }
+@media (max-width:720px) {
+  html body #louvorHero.topo.topo-hero { aspect-ratio:2172 / 724 !important; }
+  html body #louvorHero.topo.topo-hero > a.louvor-banner-hotspot { left:1.72% !important; top:6.9% !important; width:8.2% !important; height:10.2% !important; }
+}
+</style>
+
+<style id="cara-louvor-mensagem-sucesso-legivel">
+  /* Garante contraste do aviso de sucesso no tema escuro do C.A.R.A. */
+  #mensagemCadastro.mensagem.mensagem-sucesso {
+    display: block !important;
+    background: #e7f7ec !important;
+    color: #14532d !important;
+    font-weight: 700 !important;
+    line-height: 1.45;
+  }
+</style>
+
+</head>
+
+<body>
+<div id="toast" class="toast"></div>
+
+<header id="louvorHero" class="topo topo-hero">
+  <a class="louvor-banner-hotspot" href="index.html" aria-label="Voltar ao início do App C.A.R.A.">Voltar ao início</a>
+  <img
+    src="./banner-louvor.png"
+    class="banner-louvor"
+    alt="Ministério de Louvor C.A.R.A."
+  >
+</header>
+<main class="conteudo">
+
+
+<section
+  id="telaInicial"
+  class="tela ativa"
+>
+
+  <div class="boas-vindas">
+    <h2>Coletânea de Louvores</h2>
+    <p>Louvores, letras, cifras, repertórios e recursos para servir com excelência.</p>
+  </div>
+
+
+  <div class="titulo-area">
+    Área Pública
+  </div>
+
+
+  <div class="card-grid" aria-label="Recursos públicos do Louvor">
+  <div
+    class="card"
+    onclick="abrirRepertorios()"
+  >
+    <div class="icone">🎶</div>
+
+    <div class="card-texto">
+      <h3>Louvores do Culto</h3>
+      <p>Veja o repertório preparado para os cultos.</p>
+    </div>
+
+    <div class="seta">›</div>
+  </div>
+
+
+  <div
+    class="card"
+    onclick="abrirBiblioteca()"
+  >
+    <div class="icone">📖</div>
+
+    <div class="card-texto">
+      <h3>Biblioteca de Louvores</h3>
+      <p>Consulte letras e cifras.</p>
+    </div>
+
+    <div class="seta">›</div>
+  </div>
+
+
+  </div>
+
+  <div class="titulo-area">
+    Área do Ministério
+  </div>
+
+
+  <div
+    id="areaLogin"
+    class="login-box"
+  >
+
+    <h3>🔐 Acesso pela Central C.A.R.A.</h3>
+
+    <p id="mensagemLogin" class="mensagem" style="display:block;">
+      Verificando sua sessão Google...
+    </p>
+
+    <a
+      class="botao botao-dourado"
+      href="index.html"
+      style="display:inline-flex;text-decoration:none;justify-content:center;"
+    >
+      ← Ir para a Central de Acesso
+    </a>
+
+  </div>
+
+
+  <div
+    id="areaMinisterio"
+    style="display:none;"
+  >
+
+    <div
+      id="statusUsuario"
+      class="status-ministerio"
+    ></div>
+
+
+    <div class="card-grid" aria-label="Ferramentas do Ministério de Louvor">
+    <div
+      id="cardCadastrarLouvor"
+      class="card"
+      onclick="abrirCadastro()"
+    >
+
+      <div class="icone">
+        ➕
+      </div>
+
+      <div class="card-texto">
+        <h3>Cadastrar Louvor</h3>
+        <p>Cadastre letra, cifra, tom e informações.</p>
+      </div>
+
+      <div class="seta">›</div>
+
+    </div>
+
+
+    <div
+      id="cardMontarRepertorio"
+      class="card"
+      onclick="abrirMontarRepertorio()"
+    >
+
+      <div class="icone">
+        🎼
+      </div>
+
+      <div class="card-texto">
+        <h3>Montar Repertório</h3>
+        <p>Organize os louvores do próximo culto.</p>
+      </div>
+
+      <div class="seta">›</div>
+
+    </div>
+
+
+
+
+
+    </div>
+</div>
+
+</section>
+
+
+<section
+  id="telaCadastro"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="voltarInicio()"
+    >
+      ‹
+    </button>
+
+    <h2>Cadastrar Louvor</h2>
+
+  </div>
+
+
+  <div class="formulario">
+
+    <div class="campo">
+      <label>Título *</label>
+      <input id="titulo">
+    </div>
+
+    <div class="campo">
+      <label>Cantor / Ministério</label>
+      <input id="cantor">
+    </div>
+
+    <div class="campo">
+      <label>Tom</label>
+      <input id="tom">
+    </div>
+
+    <div class="campo">
+      <label>Link da letra</label>
+      <input id="link">
+    </div>
+
+    <div class="campo">
+      <label>Observações</label>
+      <textarea id="observacoes"></textarea>
+    </div>
+
+    <div class="campo">
+      <label>Letra</label>
+      <textarea id="letra"></textarea>
+    </div>
+
+    <div class="campo">
+      <label>Cifra</label>
+      <textarea id="cifra"></textarea>
+    </div>
+
+
+    <button
+      class="botao botao-dourado"
+      onclick="salvarLouvor()"
+    >
+      Salvar Louvor
+    </button>
+
+
+    <div
+      id="mensagemCadastro"
+      class="mensagem"
+    ></div>
+
+  </div>
+
+</section>
+
+
+<section
+  id="telaBiblioteca"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="voltarInicio()"
+    >
+      ‹
+    </button>
+
+    <h2>Biblioteca de Louvores</h2>
+
+  </div>
+
+
+  <input
+    id="pesquisaLouvor"
+    class="pesquisa"
+    placeholder="Pesquisar louvor ou cantor..."
+    oninput="filtrarLouvores()"
+  >
+
+
+  <div
+    id="listaLouvores"
+  ></div>
+
+</section>
+
+
+<section
+  id="telaDetalhe"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="voltarDaTelaLouvor()"
+    >
+      ‹
+    </button>
+
+    <h2>Louvor</h2>
+
+  </div>
+
+
+  <div class="detalhe">
+
+    <h2 id="detalheTitulo"></h2>
+
+    <div id="detalheCantor"></div>
+
+    <div id="detalheTom"></div>
+
+    <div
+      id="detalheObservacoes"
+      class="observacoes"
+      style="display:none;"
+    ></div>
+
+
+    <div
+      id="navegacaoLouvor"
+      class="navegacao-louvor"
+    >
+
+      <div
+        id="posicaoLouvor"
+        class="posicao-louvor"
+      ></div>
+
+
+      <div class="botoes-navegacao">
+
+        <button
+          id="botaoAnterior"
+          onclick="louvorAnterior()"
+        >
+          ← Anterior
+        </button>
+
+        <button
+          id="botaoProximo"
+          onclick="proximoLouvor()"
+        >
+          Próximo →
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="abas-louvor">
+
+      <button
+        id="abaLetra"
+        class="aba-louvor ativa"
+        onclick="mostrarAbaLouvor('letra')"
+      >
+        LETRA
+      </button>
+
+      <button
+        id="abaCifra"
+        class="aba-louvor"
+        onclick="mostrarAbaLouvor('cifra')"
+      >
+        CIFRA
+      </button>
+
+    </div>
+
+
+    <div
+      id="conteudoLetra"
+      class="conteudo-louvor ativo"
+    >
+      <div
+        id="detalheLetra"
+        class="letra"
+      ></div>
+    </div>
+
+
+    <div
+      id="conteudoCifra"
+      class="conteudo-louvor"
+    >
+      <div
+        id="detalheCifra"
+        class="cifra"
+      ></div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section
+  id="telaMontarRepertorio"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="voltarInicio()"
+    >
+      ‹
+    </button>
+
+    <h2>Montar Repertório</h2>
+
+  </div>
+
+
+  <div class="formulario">
+
+    <div class="campo">
+      <label>Data do culto *</label>
+      <input
+        type="date"
+        id="repData"
+      >
+    </div>
+
+    <div class="campo">
+      <label>Tipo de culto</label>
+      <input id="repTipo">
+    </div>
+
+    <div class="campo">
+      <label>Ministro responsável</label>
+      <input id="repMinistro">
+    </div>
+
+    <div class="campo">
+      <label>Observações gerais</label>
+      <textarea id="repObservacoes"></textarea>
+    </div>
+
+
+    <div class="titulo-area">
+      Adicionar Louvores
+    </div>
+
+
+    <div class="selecionar-louvor">
+
+      <select
+        id="selectLouvor"
+      ></select>
+
+      <button
+        class="botao-add"
+        onclick="adicionarLouvorRepertorio()"
+      >
+        +
+      </button>
+
+    </div>
+
+
+    <div
+      id="listaSelecionados"
+    ></div>
+
+
+    <button
+      class="botao botao-dourado"
+      onclick="salvarRepertorio()"
+    >
+      Salvar Repertório
+    </button>
+
+
+    <div
+      id="mensagemRepertorio"
+      class="mensagem"
+    ></div>
+
+  </div>
+
+</section>
+
+
+<section
+  id="telaRepertorios"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="voltarInicio()"
+    >
+      ‹
+    </button>
+
+    <h2>Louvores do Culto</h2>
+
+  </div>
+
+
+  <div
+    id="listaRepertorios"
+  ></div>
+
+</section>
+
+
+<section
+  id="telaDetalheRepertorio"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="abrirRepertorios()"
+    >
+      ‹
+    </button>
+
+    <h2>Repertório</h2>
+
+  </div>
+
+
+  <div class="detalhe">
+
+    <h2
+      id="repDetalheTitulo"
+    ></h2>
+
+    <div
+      id="repDetalheInfo"
+    ></div>
+
+    <div
+      id="repDetalheObs"
+      class="observacoes"
+      style="display:none;"
+    ></div>
+
+    <div class="titulo-area">
+      Louvores
+    </div>
+
+    <div
+      id="repDetalheItens"
+    ></div>
+
+  </div>
+
+</section>
+
+
+<section
+  id="telaUsuarios"
+  class="tela"
+>
+
+  <div class="cabecalho-tela">
+
+    <button
+      class="voltar"
+      onclick="voltarInicio()"
+    >
+      ‹
+    </button>
+
+    <h2>Gerenciar Usuários</h2>
+
+  </div>
+
+
+  <div class="formulario">
+
+    <h3>Novo / Editar usuário</h3>
+
+
+    <input
+      type="hidden"
+      id="usuarioId"
+    >
+
+
+    <div class="campo">
+
+      <label>Nome</label>
+
+      <input
+        id="usuarioNome"
+      >
+
+    </div>
+
+
+    <div class="campo">
+
+      <label>E-mail</label>
+
+      <input
+        id="usuarioEmail"
+        type="email"
+      >
+
+    </div>
+
+
+    <div class="campo">
+
+      <label>Função</label>
+
+      <select
+        id="usuarioFuncao"
+      >
+
+        <option value="MINISTRO">
+          MINISTRO
+        </option>
+
+        <option value="ADMIN">
+          ADMIN
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="campo">
+
+      <label>Ativo</label>
+
+      <select
+        id="usuarioAtivo"
+      >
+
+        <option value="SIM">
+          SIM
+        </option>
+
+        <option value="NAO">
+          NÃO
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <button
+      class="botao botao-dourado"
+      onclick="salvarUsuarioApp()"
+    >
+      Salvar Usuário
+    </button>
+
+
+    <button
+      class="botao botao-cinza"
+      onclick="limparFormularioUsuario()"
+    >
+      Limpar
+    </button>
+
+
+    <div
+      id="mensagemUsuario"
+      class="mensagem"
+    ></div>
+
+  </div>
+
+
+  <div class="titulo-area">
+    Usuários cadastrados
+  </div>
+
+
+  <div
+    id="listaUsuarios"
+  ></div>
+
+</section>
+
+</main>
+
+<nav class="menu-rapido-louvor" aria-label="Acesso rápido">
+  <button type="button" class="ativo" onclick="voltarInicio()"><span>🏠</span><small>Início</small></button>
+  <button type="button" onclick="abrirAvisosLouvor()"><span>🔔</span><small>Avisos</small></button>
+  <button type="button" onclick="abrirMaisLouvor()"><span>☰</span><small>Mais</small></button>
+</nav>
+<div class="louvor-quick-overlay" id="louvorAvisosOverlay" role="dialog" aria-modal="true" aria-labelledby="louvorAvisosTitulo" onclick="fecharQuickLouvorFora(event,'louvorAvisosOverlay')">
+  <div class="louvor-quick-panel"><div class="louvor-quick-head"><h2 id="louvorAvisosTitulo">Avisos da C.A.R.A.</h2><button class="louvor-quick-close" type="button" onclick="fecharQuickLouvor('louvorAvisosOverlay')" aria-label="Fechar avisos">×</button></div><p>Consulte a programação e os próximos encontros na Agenda da C.A.R.A.</p><div class="louvor-quick-links"><a href="./agenda.html">📅 Abrir Agenda</a></div></div>
+</div>
+<div class="louvor-quick-overlay" id="louvorMaisOverlay" role="dialog" aria-modal="true" aria-labelledby="louvorMaisTitulo" onclick="fecharQuickLouvorFora(event,'louvorMaisOverlay')">
+  <div class="louvor-quick-panel"><div class="louvor-quick-head"><h2 id="louvorMaisTitulo">Acesso rápido aos módulos</h2><button class="louvor-quick-close" type="button" onclick="fecharQuickLouvor('louvorMaisOverlay')" aria-label="Fechar menu">×</button></div><div class="louvor-quick-links"><a href="./agenda.html">📅 Agenda</a><a href="./louvor.html">🎵 Louvor</a><a href="./midia.html">📱 Mídia</a><a href="./estudos.html">📖 Ensino Bíblico</a><a href="./ministerios.html">🤝 Ministérios</a><a href="./index.html">🏠 Início</a></div></div>
+</div>
+
+<script>
+
+let tokenMinisterio = '';
+let timerToast = null;
+let usuarioAtual = null;
+let PERMISSOES_LOUVOR = {visualizar:false, criar:false, editar:false, excluir:false};
+let louvores = [];
+let repertorios = [];
+let itensRepertorio = [];
+let repertorioAtual = null;
+let indiceLouvorAtual = -1;
+let origemDetalheLouvor = 'biblioteca';
+
+window.addEventListener('load', iniciarApp);
+
+async function iniciarApp() {
+  tokenMinisterio = localStorage.getItem(CHAVE_SESSAO_CARA) || '';
+
+  if (!tokenMinisterio) {
+    usuarioAtual = null;
+    PERMISSOES_LOUVOR = {visualizar:false, criar:false, editar:false, excluir:false};
+    atualizarAreaMinisterio();
+    return;
+  }
+
+  try {
+    const sessao = await postCentral({acao:'sessao', token:tokenMinisterio});
+    if (!sessao.sucesso || !sessao.autenticado) throw new Error('Sua sessão Google expirou. Entre novamente pela Central C.A.R.A.');
+
+    const autorizacao = await postCentral({acao:'autorizar', token:tokenMinisterio, modulo:'LOUVOR', acaoPermissao:'VISUALIZAR'});
+    if (!autorizacao.sucesso || !autorizacao.autorizado) {
+      usuarioAtual = sessao.usuario || null;
+      PERMISSOES_LOUVOR = (sessao.usuario && sessao.usuario.permissoes && sessao.usuario.permissoes.LOUVOR) || {visualizar:false, criar:false, editar:false, excluir:false};
+      atualizarAreaMinisterio();
+      return;
+    }
+
+    usuarioAtual = sessao.usuario || null;
+    PERMISSOES_LOUVOR = (usuarioAtual && usuarioAtual.permissoes && usuarioAtual.permissoes.LOUVOR) || {visualizar:true, criar:false, editar:false, excluir:false};
+    atualizarAreaMinisterio();
+  } catch (erro) {
+    console.error(erro);
+    tokenMinisterio = '';
+    usuarioAtual = null;
+    PERMISSOES_LOUVOR = {visualizar:false, criar:false, editar:false, excluir:false};
+    atualizarAreaMinisterio(erro.message || 'Não foi possível validar sua sessão.');
+  }
+}
+
+function atualizarAreaMinisterio(mensagemErro) {
+  const login = document.getElementById('areaLogin');
+  const area = document.getElementById('areaMinisterio');
+  const status = document.getElementById('statusUsuario');
+  const cardCadastro = document.getElementById('cardCadastrarLouvor');
+  const cardRepertorio = document.getElementById('cardMontarRepertorio');
+
+  if (usuarioAtual && tokenMinisterio && PERMISSOES_LOUVOR.visualizar) {
+    login.style.display = 'none';
+    area.style.display = 'block';
+
+    if (status) {
+      status.innerHTML = '👤 Olá, <strong>' + escaparHtml(usuarioAtual.nome || usuarioAtual.email || '') + '</strong><br>Acesso ao Ministério de Louvor liberado pela Central C.A.R.A.';
+    }
+
+    if (cardCadastro) cardCadastro.style.display = PERMISSOES_LOUVOR.criar ? 'flex' : 'none';
+    if (cardRepertorio) cardRepertorio.style.display = (PERMISSOES_LOUVOR.criar || PERMISSOES_LOUVOR.editar) ? 'flex' : 'none';
+  } else {
+    login.style.display = 'block';
+    area.style.display = 'none';
+    if (cardCadastro) cardCadastro.style.display = 'none';
+    if (cardRepertorio) cardRepertorio.style.display = 'none';
+
+    const msg = document.getElementById('mensagemLogin');
+    if (msg) {
+      msg.textContent = mensagemErro || (!tokenMinisterio
+        ? 'O Ministério de Louvor usa a mesma conta Google do aplicativo C.A.R.A. Faça login na Central e volte para cá.'
+        : 'Sua conta Google está ativa, mas não possui permissão para visualizar o Ministério de Louvor.');
+    }
+  }
+}
+
+
+function mostrarTela(id) {
+
+  document
+    .querySelectorAll(
+      '.tela'
+    )
+    .forEach(
+      function(tela) {
+
+        tela.classList.remove(
+          'ativa'
+        );
+
+      }
+    );
+
+
+  document
+    .getElementById(id)
+    .classList.add(
+      'ativa'
+    );
+
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+
+function voltarInicio() {
+  mostrarTela(
+    'telaInicial'
+  );
+}
+
+function irParaAreaMinisterio() {
+  const destino = (usuarioAtual && tokenMinisterio && PERMISSOES_LOUVOR.visualizar)
+    ? document.getElementById('areaMinisterio')
+    : document.getElementById('areaLogin');
+  if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+
+function abrirCadastro() {
+  if (!tokenMinisterio || !PERMISSOES_LOUVOR.criar) {
+    mostrarToast('Acesso restrito', 'Sua conta não possui permissão para cadastrar louvores.', 'erro');
+    return;
+  }
+  mostrarTela('telaCadastro');
+}
+
+
+function salvarLouvor() {
+
+  const titulo =
+    document
+      .getElementById(
+        'titulo'
+      )
+      .value
+      .trim();
+
+
+  if (!titulo) {
+
+    mostrarMensagem(
+      'mensagemCadastro',
+      'Informe o título.',
+      'erro'
+    );
+
+    return;
+
+  }
+
+
+  const dados = {
+
+    titulo: titulo,
+
+    cantor:
+      document.getElementById(
+        'cantor'
+      ).value,
+
+    tom:
+      document.getElementById(
+        'tom'
+      ).value,
+
+    link:
+      document.getElementById(
+        'link'
+      ).value,
+
+    observacoes:
+      document.getElementById(
+        'observacoes'
+      ).value,
+
+    letra:
+      document.getElementById(
+        'letra'
+      ).value,
+
+    cifra:
+      document.getElementById(
+        'cifra'
+      ).value
+
+  };
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resposta) {
+
+        mostrarMensagem(
+          'mensagemCadastro',
+          'Louvor cadastrado com sucesso ✅',
+          'sucesso'
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(erro) {
+
+        mostrarMensagem(
+          'mensagemCadastro',
+          obterMensagemErro(
+            erro
+          ),
+          'erro'
+        );
+
+      }
+    )
+
+    .cadastrarLouvor(
+      tokenMinisterio,
+      dados
+    );
+
+}
+
+
+function abrirBiblioteca() {
+
+  mostrarTela(
+    'telaBiblioteca'
+  );
+
+
+  document.getElementById(
+    'listaLouvores'
+  ).innerHTML =
+    '<div class="carregando">Carregando...</div>';
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resultado) {
+
+        louvores =
+          resultado || [];
+
+        exibirLouvores(
+          louvores
+        );
+
+      }
+    )
+    .withFailureHandler(
+      function(erro) {
+        document.getElementById('listaLouvores').innerHTML =
+          '<div class="vazio">Não foi possível carregar os louvores.<br><small>' +
+          escaparHtml(mensagemFalhaServidor(erro)) +
+          '</small></div>';
+      }
+    )
+
+    .listarLouvores();
+
+}
+
+
+function exibirLouvores(lista) {
+
+  const container =
+    document.getElementById(
+      'listaLouvores'
+    );
+
+
+  container.innerHTML = '';
+
+
+  if (!lista.length) {
+
+    container.innerHTML =
+      '<div class="vazio">Nenhum louvor cadastrado.</div>';
+
+    return;
+
+  }
+
+
+  lista.forEach(
+    function(louvor) {
+
+      const div =
+        document.createElement(
+          'div'
+        );
+
+
+      div.className =
+        'louvor-item';
+
+
+      div.onclick =
+        function() {
+
+          origemDetalheLouvor =
+            'biblioteca';
+
+          abrirDetalheLouvor(
+            louvor
+          );
+
+        };
+
+
+      div.innerHTML =
+
+        '<h3>' +
+        escaparHtml(
+          louvor.titulo
+        ) +
+        '</h3>' +
+
+        (
+          louvor.cantor
+            ? '<p>' +
+              escaparHtml(
+                louvor.cantor
+              ) +
+              '</p>'
+            : ''
+        ) +
+
+        (
+          louvor.tom
+            ? '<span class="tom">Tom: ' +
+              escaparHtml(
+                louvor.tom
+              ) +
+              '</span>'
+            : ''
+        );
+
+
+      container.appendChild(
+        div
+      );
+
+    }
+  );
+
+}
+
+
+function filtrarLouvores() {
+
+  const termo =
+    document
+      .getElementById(
+        'pesquisaLouvor'
+      )
+      .value
+      .toLowerCase();
+
+
+  exibirLouvores(
+
+    louvores.filter(
+      function(l) {
+
+        return (
+          String(
+            l.titulo || ''
+          )
+            .toLowerCase()
+            .includes(termo)
+          ||
+          String(
+            l.cantor || ''
+          )
+            .toLowerCase()
+            .includes(termo)
+        );
+
+      }
+    )
+
+  );
+
+}
+
+
+function abrirDetalheLouvor(
+  louvor
+) {
+
+  document.getElementById(
+    'detalheTitulo'
+  ).textContent =
+    louvor.titulo || '';
+
+
+  document.getElementById(
+    'detalheCantor'
+  ).textContent =
+    louvor.cantor
+      ? 'Cantor / Ministério: ' +
+        louvor.cantor
+      : '';
+
+
+  document.getElementById(
+    'detalheTom'
+  ).innerHTML =
+    louvor.tom
+      ? '<span class="tom">Tom: ' +
+        escaparHtml(
+          louvor.tom
+        ) +
+        '</span>'
+      : '';
+
+
+  const obs =
+    document.getElementById(
+      'detalheObservacoes'
+    );
+
+
+  if (louvor.observacoes) {
+
+    obs.textContent =
+      louvor.observacoes;
+
+    obs.style.display =
+      'block';
+
+  } else {
+
+    obs.style.display =
+      'none';
+
+  }
+
+
+  document.getElementById(
+    'detalheLetra'
+  ).textContent =
+    louvor.letra ||
+    'Letra não cadastrada.';
+
+
+  document.getElementById(
+    'detalheCifra'
+  ).textContent =
+    louvor.cifra ||
+    'Cifra não cadastrada.';
+
+
+  configurarNavegacaoLouvor();
+
+
+  mostrarAbaLouvor(
+    'letra'
+  );
+
+
+  mostrarTela(
+    'telaDetalhe'
+  );
+
+}
+
+
+function mostrarAbaLouvor(aba) {
+
+  const letra =
+    document.getElementById(
+      'conteudoLetra'
+    );
+
+  const cifra =
+    document.getElementById(
+      'conteudoCifra'
+    );
+
+  const btnLetra =
+    document.getElementById(
+      'abaLetra'
+    );
+
+  const btnCifra =
+    document.getElementById(
+      'abaCifra'
+    );
+
+
+  letra.classList.remove(
+    'ativo'
+  );
+
+  cifra.classList.remove(
+    'ativo'
+  );
+
+  btnLetra.classList.remove(
+    'ativa'
+  );
+
+  btnCifra.classList.remove(
+    'ativa'
+  );
+
+
+  if (aba === 'cifra') {
+
+    cifra.classList.add(
+      'ativo'
+    );
+
+    btnCifra.classList.add(
+      'ativa'
+    );
+
+  } else {
+
+    letra.classList.add(
+      'ativo'
+    );
+
+    btnLetra.classList.add(
+      'ativa'
+    );
+
+  }
+
+}
+
+
+function voltarDaTelaLouvor() {
+
+  if (
+    origemDetalheLouvor ===
+    'repertorio'
+  ) {
+
+    mostrarTela(
+      'telaDetalheRepertorio'
+    );
+
+  } else {
+
+    mostrarTela(
+      'telaBiblioteca'
+    );
+
+  }
+
+}
+
+
+function abrirMontarRepertorio() {
+
+  if (!tokenMinisterio || (!PERMISSOES_LOUVOR.criar && !PERMISSOES_LOUVOR.editar)) {
+    mostrarToast('Acesso restrito', 'Sua conta não possui permissão para montar repertórios.', 'erro');
+    return;
+  }
+
+  mostrarTela(
+    'telaMontarRepertorio'
+  );
+
+
+  itensRepertorio = [];
+
+
+  renderizarItensRepertorio();
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resultado) {
+
+        louvores =
+          resultado || [];
+
+        preencherSelectLouvores();
+
+      }
+    )
+
+    .listarLouvores();
+
+}
+
+
+function preencherSelectLouvores() {
+
+  const select =
+    document.getElementById(
+      'selectLouvor'
+    );
+
+
+  select.innerHTML =
+    '<option value="">Selecione um louvor...</option>';
+
+
+  louvores.forEach(
+    function(l) {
+
+      const option =
+        document.createElement(
+          'option'
+        );
+
+
+      option.value =
+        l.id;
+
+
+      option.textContent =
+        l.titulo +
+        (
+          l.cantor
+            ? ' — ' +
+              l.cantor
+            : ''
+        );
+
+
+      select.appendChild(
+        option
+      );
+
+    }
+  );
+
+}
+
+
+function adicionarLouvorRepertorio() {
+
+  const id =
+    document.getElementById(
+      'selectLouvor'
+    ).value;
+
+
+  if (!id) {
+    return;
+  }
+
+
+  const louvor =
+    louvores.find(
+      function(l) {
+        return l.id === id;
+      }
+    );
+
+
+  if (!louvor) {
+    return;
+  }
+
+
+  itensRepertorio.push({
+    louvorId:
+      louvor.id,
+    titulo:
+      louvor.titulo,
+    cantor:
+      louvor.cantor,
+    tom:
+      louvor.tom || '',
+    observacoes:
+      ''
+  });
+
+
+  renderizarItensRepertorio();
+
+}
+
+
+function renderizarItensRepertorio() {
+
+  const container =
+    document.getElementById(
+      'listaSelecionados'
+    );
+
+
+  container.innerHTML = '';
+
+
+  if (!itensRepertorio.length) {
+
+    container.innerHTML =
+      '<div class="vazio">Nenhum louvor adicionado.</div>';
+
+    return;
+
+  }
+
+
+  itensRepertorio.forEach(
+    function(item, index) {
+
+      const div =
+        document.createElement(
+          'div'
+        );
+
+
+      div.className =
+        'item-selecionado';
+
+
+      div.innerHTML =
+
+        '<div class="item-topo">' +
+
+        '<div class="numero">' +
+        (index + 1) +
+        '</div>' +
+
+        '<div>' +
+
+        '<h3>' +
+        escaparHtml(
+          item.titulo
+        ) +
+        '</h3>' +
+
+        '<p>' +
+        escaparHtml(
+          item.cantor
+        ) +
+        '</p>' +
+
+        '</div>' +
+
+        '</div>';
+
+
+      const tomDiv =
+        document.createElement(
+          'div'
+        );
+
+      tomDiv.className =
+        'mini-input';
+
+
+      const tomInput =
+        document.createElement(
+          'input'
+        );
+
+
+      tomInput.placeholder =
+        'Tom para este culto';
+
+
+      tomInput.value =
+        item.tom;
+
+
+      tomInput.oninput =
+        function() {
+
+          itensRepertorio[
+            index
+          ].tom =
+            this.value;
+
+        };
+
+
+      tomDiv.appendChild(
+        tomInput
+      );
+
+      div.appendChild(
+        tomDiv
+      );
+
+
+      const obsDiv =
+        document.createElement(
+          'div'
+        );
+
+      obsDiv.className =
+        'mini-input';
+
+
+      const obsInput =
+        document.createElement(
+          'input'
+        );
+
+
+      obsInput.placeholder =
+        'Observação';
+
+
+      obsInput.oninput =
+        function() {
+
+          itensRepertorio[
+            index
+          ].observacoes =
+            this.value;
+
+        };
+
+
+      obsDiv.appendChild(
+        obsInput
+      );
+
+      div.appendChild(
+        obsDiv
+      );
+
+
+      const acoes =
+        document.createElement(
+          'div'
+        );
+
+      acoes.className =
+        'item-acoes';
+
+
+      ['↑ Subir','↓ Descer','Remover']
+        .forEach(
+          function(texto, pos) {
+
+            const b =
+              document.createElement(
+                'button'
+              );
+
+
+            b.textContent =
+              texto;
+
+
+            if (pos === 0) {
+
+              b.onclick =
+                function() {
+
+                  moverItem(
+                    index,
+                    -1
+                  );
+
+                };
+
+            }
+
+            if (pos === 1) {
+
+              b.onclick =
+                function() {
+
+                  moverItem(
+                    index,
+                    1
+                  );
+
+                };
+
+            }
+
+            if (pos === 2) {
+
+              b.onclick =
+                function() {
+
+                  removerItem(
+                    index
+                  );
+
+                };
+
+            }
+
+
+            acoes.appendChild(
+              b
+            );
+
+          }
+        );
+
+
+      div.appendChild(
+        acoes
+      );
+
+
+      container.appendChild(
+        div
+      );
+
+    }
+  );
+
+}
+
+
+function moverItem(
+  index,
+  direcao
+) {
+
+  const novo =
+    index + direcao;
+
+
+  if (
+    novo < 0 ||
+    novo >=
+      itensRepertorio.length
+  ) {
+    return;
+  }
+
+
+  const item =
+    itensRepertorio[index];
+
+
+  itensRepertorio.splice(
+    index,
+    1
+  );
+
+
+  itensRepertorio.splice(
+    novo,
+    0,
+    item
+  );
+
+
+  renderizarItensRepertorio();
+
+}
+
+
+function removerItem(index) {
+
+  itensRepertorio.splice(
+    index,
+    1
+  );
+
+
+  renderizarItensRepertorio();
+
+}
+
+
+function salvarRepertorio() {
+
+  const data =
+    document.getElementById(
+      'repData'
+    ).value;
+
+
+  if (!data) {
+
+    mostrarMensagem(
+      'mensagemRepertorio',
+      'Informe a data.',
+      'erro'
+    );
+
+    return;
+
+  }
+
+
+  const dados = {
+
+    data:
+      data,
+
+    tipoCulto:
+      document.getElementById(
+        'repTipo'
+      ).value,
+
+    ministro:
+      document.getElementById(
+        'repMinistro'
+      ).value,
+
+    observacoes:
+      document.getElementById(
+        'repObservacoes'
+      ).value,
+
+    itens:
+      itensRepertorio.map(
+        function(item) {
+
+          return {
+            louvorId:
+              item.louvorId,
+            tom:
+              item.tom,
+            observacoes:
+              item.observacoes
+          };
+
+        }
+      )
+
+  };
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resposta) {
+
+        mostrarMensagem(
+          'mensagemRepertorio',
+          resposta.mensagem,
+          'sucesso'
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(erro) {
+
+        mostrarMensagem(
+          'mensagemRepertorio',
+          obterMensagemErro(
+            erro
+          ),
+          'erro'
+        );
+
+      }
+    )
+
+    .cadastrarRepertorio(
+      tokenMinisterio,
+      dados
+    );
+
+}
+
+
+function abrirRepertorios() {
+
+  mostrarTela(
+    'telaRepertorios'
+  );
+
+
+  document.getElementById(
+    'listaRepertorios'
+  ).innerHTML =
+    '<div class="carregando">Carregando...</div>';
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resultado) {
+
+        repertorios =
+          resultado || [];
+
+        renderizarRepertorios();
+
+      }
+    )
+    .withFailureHandler(
+      function(erro) {
+        document.getElementById('listaRepertorios').innerHTML =
+          '<div class="vazio">Não foi possível carregar os repertórios.<br><small>' +
+          escaparHtml(mensagemFalhaServidor(erro)) +
+          '</small></div>';
+      }
+    )
+
+    .listarRepertorios();
+
+}
+
+
+function renderizarRepertorios() {
+
+  const container =
+    document.getElementById(
+      'listaRepertorios'
+    );
+
+
+  container.innerHTML = '';
+
+
+  repertorios.forEach(
+    function(rep) {
+
+      const div =
+        document.createElement(
+          'div'
+        );
+
+
+      div.className =
+        'repertorio-item';
+
+
+      div.onclick =
+        function() {
+
+          abrirDetalheRepertorio(
+            rep
+          );
+
+        };
+
+
+      div.innerHTML =
+
+        '<h3>' +
+        escaparHtml(
+          rep.tipoCulto ||
+          'Culto'
+        ) +
+        '</h3>' +
+
+        '<p>📅 ' +
+        formatarDataBR(
+          rep.data
+        ) +
+        '</p>' +
+
+        (
+          rep.ministro
+            ? '<p>🎤 Ministro: ' +
+              escaparHtml(
+                rep.ministro
+              ) +
+              '</p>'
+            : ''
+        ) +
+
+        '<p>🎶 ' +
+        rep.itens.length +
+        ' louvor(es)</p>';
+
+
+      container.appendChild(
+        div
+      );
+
+    }
+  );
+
+}
+
+
+function abrirDetalheRepertorio(
+  rep
+) {
+
+  repertorioAtual =
+    rep;
+
+
+  document.getElementById(
+    'repDetalheTitulo'
+  ).textContent =
+    rep.tipoCulto ||
+    'Culto';
+
+
+  document.getElementById(
+    'repDetalheInfo'
+  ).innerHTML =
+
+    '<p><strong>Data:</strong> ' +
+    formatarDataBR(
+      rep.data
+    ) +
+    '</p>' +
+
+    (
+      rep.ministro
+        ? '<p><strong>Ministro:</strong> ' +
+          escaparHtml(
+            rep.ministro
+          ) +
+          '</p>'
+        : ''
+    );
+
+
+  const container =
+    document.getElementById(
+      'repDetalheItens'
+    );
+
+
+  container.innerHTML = '';
+
+
+  const repObs =
+    document.getElementById(
+      'repDetalheObs'
+    );
+
+
+  if (rep.observacoes) {
+
+    repObs.textContent =
+      rep.observacoes;
+
+    repObs.style.display =
+      'block';
+
+  } else {
+
+    repObs.style.display =
+      'none';
+
+  }
+
+
+  rep.itens.forEach(
+    function(item, index) {
+
+      const div =
+        document.createElement(
+          'div'
+        );
+
+
+      div.className =
+        'louvor-item';
+
+
+      div.onclick =
+        function() {
+
+          indiceLouvorAtual =
+            index;
+
+          origemDetalheLouvor =
+            'repertorio';
+
+          abrirLouvorDoRepertorio(
+            index
+          );
+
+        };
+
+
+      div.innerHTML =
+
+        '<h3>' +
+        (index + 1) +
+        '. ' +
+        escaparHtml(
+          item.titulo
+        ) +
+        '</h3>' +
+
+        '<p>' +
+        escaparHtml(
+          item.cantor
+        ) +
+        '</p>' +
+
+        (
+          item.tom
+            ? '<span class="tom">Tom: ' +
+              escaparHtml(
+                item.tom
+              ) +
+              '</span>'
+            : ''
+        ) +
+
+        (
+          item.observacoes
+            ? '<p>📌 ' +
+              escaparHtml(
+                item.observacoes
+              ) +
+              '</p>'
+            : ''
+        );
+
+
+      container.appendChild(
+        div
+      );
+
+    }
+  );
+
+
+  mostrarTela(
+    'telaDetalheRepertorio'
+  );
+
+}
+
+
+function abrirLouvorDoRepertorio(index) {
+
+  const item =
+    repertorioAtual
+      .itens[index];
+
+
+  indiceLouvorAtual =
+    index;
+
+
+  origemDetalheLouvor =
+    'repertorio';
+
+
+  abrirDetalheLouvor({
+    titulo:
+      item.titulo,
+    cantor:
+      item.cantor,
+    tom:
+      item.tom,
+    letra:
+      item.letra,
+    cifra:
+      item.cifra,
+    observacoes:
+      item.observacoes
+  });
+
+}
+
+
+function configurarNavegacaoLouvor() {
+
+  const nav =
+    document.getElementById(
+      'navegacaoLouvor'
+    );
+
+
+  if (
+    origemDetalheLouvor !==
+      'repertorio'
+    ||
+    !repertorioAtual
+  ) {
+
+    nav.style.display =
+      'none';
+
+    return;
+
+  }
+
+
+  nav.style.display =
+    'block';
+
+
+  document.getElementById(
+    'posicaoLouvor'
+  ).textContent =
+
+    (
+      indiceLouvorAtual + 1
+    ) +
+
+    ' de ' +
+
+    repertorioAtual
+      .itens
+      .length;
+
+
+  document.getElementById(
+    'botaoAnterior'
+  ).disabled =
+    indiceLouvorAtual === 0;
+
+
+  document.getElementById(
+    'botaoProximo'
+  ).disabled =
+    indiceLouvorAtual ===
+    repertorioAtual.itens.length - 1;
+
+}
+
+
+function louvorAnterior() {
+
+  if (
+    indiceLouvorAtual <= 0
+  ) {
+    return;
+  }
+
+
+  indiceLouvorAtual--;
+
+
+  abrirLouvorDoRepertorio(
+    indiceLouvorAtual
+  );
+
+}
+
+
+function proximoLouvor() {
+
+  if (
+    indiceLouvorAtual >=
+    repertorioAtual.itens.length - 1
+  ) {
+    return;
+  }
+
+
+  indiceLouvorAtual++;
+
+
+  abrirLouvorDoRepertorio(
+    indiceLouvorAtual
+  );
+
+}
+
+
+function abrirUsuarios() {
+
+  if (
+    !usuarioAtual ||
+    usuarioAtual.funcao !==
+      'ADMIN'
+  ) {
+    return;
+  }
+
+
+  mostrarTela(
+    'telaUsuarios'
+  );
+
+
+  carregarUsuarios();
+
+}
+
+
+function carregarUsuarios() {
+
+  document.getElementById(
+    'listaUsuarios'
+  ).innerHTML =
+    '<div class="carregando">Carregando...</div>';
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(lista) {
+
+        renderizarUsuarios(
+          lista || []
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(erro) {
+
+        document.getElementById(
+          'listaUsuarios'
+        ).innerHTML =
+          '<div class="vazio">' +
+          escaparHtml(
+            obterMensagemErro(
+              erro
+            )
+          ) +
+          '</div>';
+
+      }
+    )
+
+    .listarUsuarios(
+      tokenMinisterio
+    );
+
+}
+
+
+function renderizarUsuarios(lista) {
+
+  const container =
+    document.getElementById(
+      'listaUsuarios'
+    );
+
+
+  container.innerHTML = '';
+
+
+  lista.forEach(
+    function(usuario) {
+
+      const div =
+        document.createElement(
+          'div'
+        );
+
+
+      div.className =
+        'usuario-item';
+
+
+      div.innerHTML =
+
+        '<h3>' +
+        escaparHtml(
+          usuario.nome
+        ) +
+        '</h3>' +
+
+        '<p>' +
+        escaparHtml(
+          usuario.email
+        ) +
+        '</p>' +
+
+        '<span class="badge">' +
+        escaparHtml(
+          usuario.funcao
+        ) +
+        '</span> ' +
+
+        '<span class="badge">' +
+        escaparHtml(
+          usuario.ativo
+        ) +
+        '</span>' +
+
+        '<p>PIN: ' +
+        (
+          usuario.possuiPin
+            ? 'Configurado'
+            : 'Não configurado'
+        ) +
+        '</p>';
+
+
+      const acoes =
+        document.createElement(
+          'div'
+        );
+
+
+      acoes.className =
+        'usuario-acoes';
+
+
+      const editar =
+        document.createElement(
+          'button'
+        );
+
+
+      editar.textContent =
+        'Editar';
+
+
+      editar.onclick =
+        function() {
+
+          editarUsuario(
+            usuario
+          );
+
+        };
+
+
+      const definir =
+        document.createElement(
+          'button'
+        );
+
+
+      definir.textContent =
+        'Definir PIN';
+
+
+      definir.onclick =
+        function() {
+
+          mostrarDefinirPin(
+            div,
+            usuario
+          );
+
+        };
+
+
+      const aleatorio =
+        document.createElement(
+          'button'
+        );
+
+
+      aleatorio.textContent =
+        'PIN aleatório';
+
+
+      aleatorio.onclick =
+        function() {
+
+          gerarPinUsuarioApp(
+            usuario.id
+          );
+
+        };
+
+
+      acoes.appendChild(
+        editar
+      );
+
+      acoes.appendChild(
+        definir
+      );
+
+      acoes.appendChild(
+        aleatorio
+      );
+
+
+      div.appendChild(
+        acoes
+      );
+
+
+      container.appendChild(
+        div
+      );
+
+    }
+  );
+
+}
+
+
+function mostrarDefinirPin(
+  card,
+  usuario
+) {
+
+  const existente =
+    card.querySelector(
+      '.pin-box'
+    );
+
+
+  if (existente) {
+
+    existente.remove();
+
+    return;
+
+  }
+
+
+  const box =
+    document.createElement(
+      'div'
+    );
+
+
+  box.className =
+    'pin-box';
+
+
+  const input =
+    document.createElement(
+      'input'
+    );
+
+
+  input.type =
+    'password';
+
+  input.inputMode =
+    'numeric';
+
+  input.maxLength =
+    6;
+
+  input.placeholder =
+    'Digite um PIN de 4 a 6 números';
+
+
+  input.addEventListener(
+    'input',
+    function() {
+
+      this.value =
+        this.value.replace(
+          /\D/g,
+          ''
+        );
+
+    }
+  );
+
+
+  const acoes =
+    document.createElement(
+      'div'
+    );
+
+
+  acoes.className =
+    'pin-box-acoes';
+
+
+  const salvar =
+    document.createElement(
+      'button'
+    );
+
+
+  salvar.textContent =
+    'Salvar PIN';
+
+
+  salvar.style.background =
+    '#c8952d';
+
+  salvar.style.color =
+    '#ffffff';
+
+
+  salvar.onclick =
+    function() {
+
+      definirPinUsuarioApp(
+        usuario.id,
+        input.value
+      );
+
+    };
+
+
+  const cancelar =
+    document.createElement(
+      'button'
+    );
+
+
+  cancelar.textContent =
+    'Cancelar';
+
+
+  cancelar.onclick =
+    function() {
+
+      box.remove();
+
+    };
+
+
+  acoes.appendChild(
+    salvar
+  );
+
+  acoes.appendChild(
+    cancelar
+  );
+
+
+  box.appendChild(
+    input
+  );
+
+  box.appendChild(
+    acoes
+  );
+
+
+  card.appendChild(
+    box
+  );
+
+
+  input.focus();
+
+}
+
+
+function definirPinUsuarioApp(
+  usuarioId,
+  novoPin
+) {
+
+  novoPin =
+    String(
+      novoPin || ''
+    ).trim();
+
+
+  if (
+    !/^\d{4,6}$/.test(
+      novoPin
+    )
+  ) {
+
+    mostrarToast(
+      'PIN inválido',
+      'O PIN deve ter de 4 a 6 números.',
+      'erro'
+    );
+
+    return;
+
+  }
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resposta) {
+
+        mostrarToast(
+          'Tudo certo!',
+          resposta.mensagem ||
+          'PIN definido com sucesso.',
+          'sucesso'
+        );
+
+
+        carregarUsuarios();
+
+      }
+    )
+
+    .withFailureHandler(
+      function(erro) {
+
+        mostrarToast(
+          'Não foi possível salvar',
+          obterMensagemErro(
+            erro
+          ),
+          'erro'
+        );
+
+      }
+    )
+
+    .definirPinUsuario(
+      tokenMinisterio,
+      usuarioId,
+      novoPin
+    );
+
+}
+
+
+function editarUsuario(usuario) {
+
+  document.getElementById(
+    'usuarioId'
+  ).value =
+    usuario.id;
+
+
+  document.getElementById(
+    'usuarioNome'
+  ).value =
+    usuario.nome;
+
+
+  document.getElementById(
+    'usuarioEmail'
+  ).value =
+    usuario.email;
+
+
+  document.getElementById(
+    'usuarioFuncao'
+  ).value =
+    usuario.funcao;
+
+
+  document.getElementById(
+    'usuarioAtivo'
+  ).value =
+    usuario.ativo === 'NAO'
+      ? 'NAO'
+      : 'SIM';
+
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+
+function limparFormularioUsuario() {
+
+  document.getElementById(
+    'usuarioId'
+  ).value = '';
+
+
+  document.getElementById(
+    'usuarioNome'
+  ).value = '';
+
+
+  document.getElementById(
+    'usuarioEmail'
+  ).value = '';
+
+
+  document.getElementById(
+    'usuarioFuncao'
+  ).value =
+    'MINISTRO';
+
+
+  document.getElementById(
+    'usuarioAtivo'
+  ).value =
+    'SIM';
+
+}
+
+
+function salvarUsuarioApp() {
+
+  const dados = {
+
+    id:
+      document.getElementById(
+        'usuarioId'
+      ).value,
+
+    nome:
+      document.getElementById(
+        'usuarioNome'
+      ).value,
+
+    email:
+      document.getElementById(
+        'usuarioEmail'
+      ).value,
+
+    funcao:
+      document.getElementById(
+        'usuarioFuncao'
+      ).value,
+
+    ativo:
+      document.getElementById(
+        'usuarioAtivo'
+      ).value
+
+  };
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resposta) {
+
+        mostrarMensagem(
+          'mensagemUsuario',
+          resposta.mensagem,
+          'sucesso'
+        );
+
+
+        limparFormularioUsuario();
+
+        carregarUsuarios();
+
+      }
+    )
+
+    .withFailureHandler(
+      function(erro) {
+
+        mostrarMensagem(
+          'mensagemUsuario',
+          obterMensagemErro(
+            erro
+          ),
+          'erro'
+        );
+
+      }
+    )
+
+    .salvarUsuario(
+      tokenMinisterio,
+      dados
+    );
+
+}
+
+
+function gerarPinUsuarioApp(
+  usuarioId
+) {
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(resposta) {
+
+        mostrarToast(
+          'PIN gerado para ' +
+          resposta.nome,
+          'Novo PIN: ' +
+          resposta.pin +
+          ' — anote e envie somente para essa pessoa.',
+          'sucesso',
+          8000
+        );
+
+
+        carregarUsuarios();
+
+      }
+    )
+
+    .withFailureHandler(
+      function(erro) {
+
+        mostrarToast(
+          'Erro ao gerar PIN',
+          obterMensagemErro(
+            erro
+          ),
+          'erro'
+        );
+
+      }
+    )
+
+    .gerarNovoPinUsuario(
+      tokenMinisterio,
+      usuarioId
+    );
+
+}
+
+
+function mostrarToast(
+  titulo,
+  mensagem,
+  tipo,
+  duracao
+) {
+
+  const toast =
+    document.getElementById(
+      'toast'
+    );
+
+
+  if (!toast) {
+    return;
+  }
+
+
+  clearTimeout(
+    timerToast
+  );
+
+
+  toast.className =
+    'toast toast-' +
+    (
+      tipo ||
+      'info'
+    );
+
+
+  toast.innerHTML =
+
+    '<strong>' +
+
+    escaparHtml(
+      titulo || ''
+    ) +
+
+    '</strong>' +
+
+    escaparHtml(
+      mensagem || ''
+    );
+
+
+  requestAnimationFrame(
+    function() {
+
+      toast.classList.add(
+        'visivel'
+      );
+
+    }
+  );
+
+
+  timerToast =
+    setTimeout(
+      function() {
+
+        toast.classList.remove(
+          'visivel'
+        );
+
+      },
+
+      duracao || 3800
+
+    );
+
+}
+
+
+function formatarDataBR(data) {
+
+  const partes =
+    String(
+      data || ''
+    ).split('-');
+
+
+  if (
+    partes.length === 3
+  ) {
+
+    return (
+      partes[2] +
+      '/' +
+      partes[1] +
+      '/' +
+      partes[0]
+    );
+
+  }
+
+
+  return data;
+
+}
+
+
+function mostrarMensagem(
+  id,
+  texto,
+  tipo
+) {
+
+  const el =
+    document.getElementById(
+      id
+    );
+
+
+  el.className =
+    'mensagem mensagem-' +
+    tipo;
+
+
+  el.textContent =
+    texto;
+
+
+  el.style.display =
+    'block';
+
+}
+
+
+function obterMensagemErro(erro) {
+
+  return (
+    erro &&
+    erro.message
+  )
+    ? erro.message
+    : String(erro);
+
+}
+
+
+function escaparHtml(texto) {
+
+  return String(
+    texto || ''
+  )
+
+    .replace(
+      /&/g,
+      '&amp;'
+    )
+
+    .replace(
+      /</g,
+      '&lt;'
+    )
+
+    .replace(
+      />/g,
+      '&gt;'
+    )
+
+    .replace(
+      /"/g,
+      '&quot;'
+    )
+
+    .replace(
+      /'/g,
+      '&#039;'
+    );
+
+}
+
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+  });
+}
+</script>
+
+
+<script>
+function abrirAvisosLouvor(){document.getElementById('louvorAvisosOverlay')?.classList.add('aberto');}
+function abrirMaisLouvor(){document.getElementById('louvorMaisOverlay')?.classList.add('aberto');}
+function fecharQuickLouvor(id){document.getElementById(id)?.classList.remove('aberto');}
+function fecharQuickLouvorFora(event,id){if(event.target && event.target.id===id)fecharQuickLouvor(id);}
+document.addEventListener('keydown',function(event){if(event.key==='Escape'){fecharQuickLouvor('louvorAvisosOverlay');fecharQuickLouvor('louvorMaisOverlay');}});
+</script>
+
+</body>
+
+</html>
