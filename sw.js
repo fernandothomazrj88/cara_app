@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v137-louvor-feedback';
+const CACHE_VERSION = 'cara-app-v137-pregacao-ser-e-ter';
 
 const APP_SHELL = [
   './',
@@ -46,6 +46,7 @@ const APP_SHELL = [
   './banner-jejum-proposito.png',
   './banner-tres-coisas-trabalho-de-deus.png',
   './banner-mente-de-cristo.png',
+  './banner-ser-e-ter.png',
   './galeria.html',
   './banner-galeria.png',
   './tesouraria.html',
