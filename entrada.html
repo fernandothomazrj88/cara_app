@@ -14,6 +14,7 @@ button{font:inherit;font-weight:800;letter-spacing:1px;border-radius:14px;paddin
 
 /* ========================================
    TELA DE ABERTURA — MURAL C.A.R.A.
+   Barra única alinhada à arte original.
    ======================================== */
 .cara-splash {
   position: fixed;
@@ -40,27 +41,19 @@ button{font:inherit;font-weight:800;letter-spacing:1px;border-radius:14px;paddin
   object-fit: cover;
   object-position: center;
 }
-/* Cobre a barra estática da arte; a barra real é desenhada e animada abaixo. */
+/* Mascara somente a barra estática incorporada à imagem original. */
 .cara-splash-progress-backdrop {
   position: absolute;
-  left: 21.2%;
-  top: 68.0%;
-  width: 55.6%;
-  height: 4.4%;
-  border-radius: 999px;
-  background: rgba(2, 12, 25, .99);
+  pointer-events: none;
+  background: linear-gradient(90deg, #020b18 0%, #020d1b 50%, #020b18 100%);
 }
 .cara-splash-progress {
   position: absolute;
-  left: 22.95%;
-  top: 68.39%;
-  width: 51.7%;
-  height: 2.78%;
-  min-height: 13px;
-  border: 2px solid #05c9ff;
-  border-radius: 999px;
+  box-sizing: border-box;
   overflow: hidden;
   background: #031326;
+  border: 2px solid #05c9ff;
+  border-radius: 999px;
   box-shadow: 0 0 7px 2px rgba(0, 195, 255, .88), inset 0 0 8px rgba(0, 195, 255, .22);
 }
 .cara-splash-progress-fill {
@@ -74,14 +67,9 @@ button{font:inherit;font-weight:800;letter-spacing:1px;border-radius:14px;paddin
   box-shadow: 0 0 10px 2px rgba(190, 255, 0, .9);
   will-change: width;
 }
-@media (max-aspect-ratio: 5/8) {
-  .cara-splash-art { object-position: center center; }
-  .cara-splash-progress { min-height: 12px; border-width: 1.5px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .cara-splash { transition-duration: .15s; }
 }
-
 </style></head><body>
 <div class="cara-splash" id="caraSplash" role="status" aria-label="Preparando sua experiência na C.A.R.A.">
   <img class="cara-splash-art" id="caraSplashArt" src="./splash-cara.webp" alt="" fetchpriority="high" decoding="async">
@@ -95,13 +83,52 @@ button{font:inherit;font-weight:800;letter-spacing:1px;border-radius:14px;paddin
 (function iniciarSplashCARA(){
   const tela = document.getElementById('caraSplash');
   const arte = document.getElementById('caraSplashArt');
+  const mascara = document.querySelector('.cara-splash-progress-backdrop');
+  const trilho = document.querySelector('.cara-splash-progress');
   const barra = document.getElementById('caraSplashProgress');
-  if (!tela || !arte || !barra) return;
+  if (!tela || !arte || !mascara || !trilho || !barra) return;
 
   let iniciado = false;
+  let escalaAtual = 1;
+
+  // Coordenadas medidas na arte splash-cara.webp (1041 × 1510 px).
+  const areaMascara = { x: 218, y: 1032, w: 592, h: 72, raio: 36 };
+  const areaTrilho  = { x: 241, y: 1051, w: 549, h: 41, raio: 20.5 };
+
+  function posicionarBarra(){
+    const larguraImagem = arte.naturalWidth || 1041;
+    const alturaImagem = arte.naturalHeight || 1510;
+    const larguraTela = tela.clientWidth;
+    const alturaTela = tela.clientHeight;
+    escalaAtual = Math.max(larguraTela / larguraImagem, alturaTela / alturaImagem);
+    const deslocamentoX = (larguraTela - larguraImagem * escalaAtual) / 2;
+    const deslocamentoY = (alturaTela - alturaImagem * escalaAtual) / 2;
+
+    function aplicar(elemento, area){
+      elemento.style.left = (deslocamentoX + area.x * escalaAtual) + 'px';
+      elemento.style.top = (deslocamentoY + area.y * escalaAtual) + 'px';
+      elemento.style.width = (area.w * escalaAtual) + 'px';
+      elemento.style.height = (area.h * escalaAtual) + 'px';
+      elemento.style.borderRadius = (area.raio * escalaAtual) + 'px';
+    }
+
+    aplicar(mascara, areaMascara);
+    aplicar(trilho, areaTrilho);
+    trilho.style.borderWidth = Math.max(1, 4.5 * escalaAtual) + 'px';
+    trilho.style.boxShadow = '0 0 ' + (12 * escalaAtual) + 'px ' + (4 * escalaAtual) + 'px rgba(0,195,255,.9), inset 0 0 ' + (8 * escalaAtual) + 'px rgba(0,195,255,.22)';
+    barra.style.left = (5 * escalaAtual) + 'px';
+    barra.style.top = (5 * escalaAtual) + 'px';
+    barra.style.bottom = (5 * escalaAtual) + 'px';
+    barra.style.borderRadius = (15 * escalaAtual) + 'px';
+    barra.style.boxShadow = '0 0 ' + (10 * escalaAtual) + 'px ' + (2 * escalaAtual) + 'px rgba(190,255,0,.9)';
+  }
+
   function iniciarAnimacao(){
     if (iniciado) return;
     iniciado = true;
+    posicionarBarra();
+    window.addEventListener('resize', posicionarBarra, { passive: true });
+
     const duracao = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1800 : 4600;
     const inicio = performance.now();
 

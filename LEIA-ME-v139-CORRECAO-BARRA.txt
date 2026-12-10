@@ -1,0 +1,17 @@
+C.A.R.A. App — Atualização v139 — Correção da barra de carregamento
+
+Arquivos:
+- entrada.html: alinha a cobertura da barra estática e a barra animada usando as dimensões reais da arte.
+- sw.js: atualiza a versão do cache para entregar a correção.
+- splash-cara.webp: mantém a mesma arte aprovada; nenhuma alteração visual foi feita nela.
+
+INSTALAÇÃO
+1. Substitua entrada.html na raiz do repositório.
+2. Substitua sw.js na raiz do repositório.
+3. Mantenha splash-cara.webp na raiz do repositório (pode manter o arquivo atual).
+4. Faça commit e publique no GitHub Pages.
+5. Feche e abra o aplicativo; se necessário, atualize uma vez para ativar o novo cache.
+
+CORREÇÃO
+A barra estática incorporada na imagem é coberta na posição correta, inclusive quando a imagem é cortada pelo object-fit: cover. Sobre ela fica somente a barra animada, que avança até 100% em aproximadamente 4,6 segundos e então abre a tela de entrada.
+Nenhum outro módulo, integração do Apps Script ou planilha foi alterado.

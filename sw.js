@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v138-splash-carregamento';
+const CACHE_VERSION = 'cara-app-v139-splash-barra-unica';
 
 const APP_SHELL = [
   './',
