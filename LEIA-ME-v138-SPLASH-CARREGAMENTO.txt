@@ -1,0 +1,20 @@
+C.A.R.A. App — Atualização v138 — Tela de carregamento
+
+Arquivos desta atualização:
+- entrada.html: mostra o mural aprovado antes da tela atual de acesso.
+- sw.js: atualiza a versão do cache e inclui a imagem no cache offline.
+- splash-cara.webp: mural aprovado, com o emblema oficial da C.A.R.A. no centro.
+
+INSTALAÇÃO NO GITHUB
+1. Substitua entrada.html na raiz do repositório.
+2. Substitua sw.js na raiz do repositório.
+3. Adicione splash-cara.webp na raiz do repositório.
+4. Faça o commit e aguarde a publicação do GitHub Pages.
+5. Feche e abra novamente o app. Se a versão antiga persistir, atualize a página uma vez para o novo Service Worker assumir.
+
+COMPORTAMENTO
+- A tela de abertura aparece antes dos botões SOU MEMBRO e SOU VISITANTE.
+- A barra de carregamento é animada de 0% a 100% em aproximadamente 4,6 segundos.
+- Ao terminar, a tela desaparece suavemente e revela a tela de acesso existente.
+- A abertura só aparece na tela inicial de acesso; as telas de membro e visitante não foram alteradas.
+- Nenhuma integração com Google Apps Script ou planilhas foi alterada.

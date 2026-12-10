@@ -1,10 +1,11 @@
 
-const CACHE_VERSION = 'cara-app-v137-pregacao-ser-e-ter';
+const CACHE_VERSION = 'cara-app-v138-splash-carregamento';
 
 const APP_SHELL = [
   './',
   './index.html',
   './entrada.html',
+  './splash-cara.webp',
   './visitante.html',
   './quem-somos.html',
   './agenda-visitante.html',
