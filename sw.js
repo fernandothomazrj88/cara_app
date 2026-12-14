@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v139-splash-barra-unica';
+const CACHE_VERSION = 'cara-app-v140-estoque-doacoes';
 
 const APP_SHELL = [
   './',
@@ -55,9 +55,7 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './logo-cara.png',
   './banner-louvor.png',
-  './banner-fundamento-louvor.png',
   './banner-agenda.png',
-  './banner-fundamento-agenda.png',
   './banner-ministerios.png',
   './banner-membros.png',
   './banner-midia.png',
