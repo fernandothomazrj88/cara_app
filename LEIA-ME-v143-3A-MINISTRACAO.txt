@@ -1,0 +1,35 @@
+C.A.R.A. APP — ATUALIZAÇÃO v143
+3ª MINISTRAÇÃO: APRENDENDO A SER LIBERAL
+
+Esta atualização acrescenta ao módulo Pregações a terceira mensagem da série
+“Orientações Para Uma Alma Triunfante”. A leitura integral foi incluída no
+próprio aplicativo, seguindo o padrão das ministrações anteriores.
+
+DADOS REGISTRADOS
+Título: Aprendendo a Ser Liberal
+Data: 13/12/2026 (domingo imediatamente anterior ao envio da mensagem)
+Pregadora: Pra. Juçara Soares
+Texto principal: 2 Coríntios 9:6–7
+Série: Orientações Para Uma Alma Triunfante
+
+ARQUIVOS DO PACOTE
+1. pregacoes.html — inclui o conteúdo completo, capa, metadados, card da lista e leitura.
+2. banner-aprendendo-a-ser-liberal.webp — capa da 3ª ministração.
+3. sw.js — versão de cache v143 e pré-cache da nova capa.
+
+COMO APLICAR
+1. Extraia estes arquivos.
+2. No repositório do CARA App, substitua o arquivo pregacoes.html pelo deste pacote.
+3. Substitua o arquivo sw.js pelo deste pacote.
+4. Adicione banner-aprendendo-a-ser-liberal.webp na mesma pasta raiz dos demais banners.
+5. Faça commit/push no GitHub e aguarde a publicação normal do projeto.
+6. Depois da atualização, feche e abra novamente o aplicativo. No navegador, use Ctrl+F5 se a versão antiga continuar aparecendo.
+
+IMPORTANTE
+Este é um pacote de atualização incremental, não um pacote completo do aplicativo.
+Ele contém somente os arquivos necessários para a nova ministração, para não
+sobrescrever o módulo Secretaria nem as correções de Estoque & Doações da v142.
+Não é necessário alterar a Base Central / Google Apps Script para esta inclusão.
+
+A data e a pregadora foram registradas seguindo a sequência da série já presente
+no aplicativo: 29/11, 06/12 e 13/12/2026, com ministração da Pra. Juçara Soares.

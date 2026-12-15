@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v142-compromissos-doacoes';
+const CACHE_VERSION = 'cara-app-v143-terceira-ministracao-liberal';
 
 const APP_SHELL = [
   './',
@@ -48,6 +48,7 @@ const APP_SHELL = [
   './banner-tres-coisas-trabalho-de-deus.png',
   './banner-mente-de-cristo.png',
   './banner-ser-e-ter.png',
+  './banner-aprendendo-a-ser-liberal.webp',
   './galeria.html',
   './banner-galeria.png',
   './tesouraria.html',
