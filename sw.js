@@ -1,5 +1,5 @@
 
-const CACHE_VERSION = 'cara-app-v141-doacoes-recebidas';
+const CACHE_VERSION = 'cara-app-v142-compromissos-doacoes';
 
 const APP_SHELL = [
   './',
